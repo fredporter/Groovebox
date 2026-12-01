@@ -8,7 +8,7 @@
           title="Back to UI Hub"
           aria-label="Back to UI Hub"
         >
-          &#x2302;
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
         </button>
         <span class="groovebox-nav-title">Groovebox</span>
       </div>
@@ -33,7 +33,7 @@
         title="Toggle file picker sidebar"
         aria-label="Toggle file picker"
       >
-        <span class="groovebox-nav-link-label">&#x1F4C1;</span>
+        <span class="groovebox-nav-link-label"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span></span>
       </button>
     </div>
   </header>

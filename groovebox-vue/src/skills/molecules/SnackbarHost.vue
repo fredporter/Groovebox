@@ -6,7 +6,7 @@
       :class="['groovebox-snack', `groovebox-snack--${item.type}`]"
     >
       <span class="groovebox-snack-message">{{ item.message }}</span>
-      <button class="groovebox-snack-dismiss" @click="snackbar.dismiss(item.id)">&#x2715;</button>
+      <button class="groovebox-snack-dismiss" aria-label="Dismiss notification" @click="snackbar.dismiss(item.id)"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
     </div>
   </TransitionGroup>
 </template>

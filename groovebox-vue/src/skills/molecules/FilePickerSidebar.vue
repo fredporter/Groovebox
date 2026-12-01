@@ -1,21 +1,25 @@
 <template>
-  <aside class="groovebox-filepicker">
+  <aside class="groovebox-filepicker" aria-label="Vault files">
     <div class="groovebox-filepicker-header">
-      <span class="groovebox-filepicker-title">Vault Files</span>
+      <span class="groovebox-filepicker-title">Vault</span>
+      <button type="button" class="groovebox-filepicker-close" @click="refresh" aria-label="Refresh Vault">
+        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      </button>
       <button class="groovebox-filepicker-close" @click="$emit('close')" aria-label="Close file picker">
-        &#x2715;
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </div>
 
     <!-- Workspace Roots -->
-    <div v-if="!vault.currentRootId" class="groovebox-filepicker-roots">
+    <div class="groovebox-filepicker-roots">
       <button
         v-for="root in vault.roots"
         :key="root.id"
         class="groovebox-filepicker-root-btn"
-        @click="vault.navigateTree(root.id)"
+        :aria-expanded="vault.currentRootId === root.id"
+        @click="vault.currentRootId === root.id ? goUp() : vault.navigateTree(root.id)"
       >
-        &#x1F4C1; <span>{{ root.name }}</span>
+        <span class="material-symbols-outlined" aria-hidden="true">{{ vault.currentRootId === root.id ? 'expand_more' : 'chevron_right' }}</span> <span>{{ root.name }}</span>
       </button>
       <div v-if="vault.roots.length === 0 && !vault.loading" class="groovebox-filepicker-empty">
         No workspace roots configured
@@ -23,14 +27,14 @@
     </div>
 
     <!-- Breadcrumb + Tree -->
-    <template v-else>
+    <template v-if="vault.currentRootId">
       <div class="groovebox-filepicker-breadcrumb">
         <button class="groovebox-filepicker-breadcrumb-btn" @click="goUp" title="Back to roots">
-          &#x2190;
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
         </button>
         <span class="groovebox-filepicker-breadcrumb-label">{{ currentRootName }}</span>
         <span class="groovebox-filepicker-breadcrumb-sep">/</span>
-        <span class="groovebox-filepicker-breadcrumb-path">{{ vault.currentPath || '.' }}</span>
+        <span class="groovebox-filepicker-breadcrumb-path" :title="vault.currentPath">{{ vault.currentPath || '.' }}</span>
       </div>
 
       <div class="groovebox-filepicker-tree">
@@ -40,17 +44,17 @@
           class="groovebox-filepicker-tree-item groovebox-filepicker-tree-back"
           @click="navigateUp"
         >
-          &#x2191; <span>..</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span> <span>..</span>
         </button>
 
         <button
           v-for="item in vault.items"
           :key="item.path"
           class="groovebox-filepicker-tree-item"
-          @click="item.is_dir ? vault.navigateTree(vault.currentRootId!, item.path) : vault.loadFile(vault.currentRootId!, item.path)"
+          @click="item.is_dir ? vault.navigateTree(vault.currentRootId!, item.path) : selectFile(vault.currentRootId!, item.path)"
         >
-          <span>{{ item.is_dir ? '&#x1F4C1;' : '&#x1F4C4;' }}</span>
-          <span>{{ item.name }}</span>
+          <span class="material-symbols-outlined" aria-hidden="true">{{ item.is_dir ? 'folder' : 'description' }}</span>
+          <span class="groovebox-filepicker-item-name" :title="item.name">{{ item.name }}</span>
           <span v-if="item.size !== undefined" class="groovebox-filepicker-tree-size">
             {{ formatSize(item.size) }}
           </span>
@@ -85,6 +89,20 @@ const currentRootName = computed(() => {
   const root = vault.roots.find(r => r.id === vault.currentRootId);
   return root?.name ?? vault.currentRootId;
 });
+
+async function refresh() {
+  await vault.loadRoots();
+  if (vault.currentRootId) await vault.navigateTree(vault.currentRootId, vault.currentPath);
+}
+
+async function selectFile(rootId: string, path: string) {
+  try {
+    const content = await vault.loadFile(rootId, path);
+    emit('selectFile', rootId, path, content);
+  } catch {
+    // The vault store reports the failed read through Snackbar.
+  }
+}
 
 function goUp() {
   vault.currentRootId = null;

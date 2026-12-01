@@ -1,14 +1,15 @@
 <template>
   <div class="groovebox-playback-bar">
-    <button class="groovebox-btn groovebox-btn--sm" @click="playback.playing ? playback.stop() : playback.play()">
-      {{ playback.playing ? '&#x23F9;' : '&#x25B6;' }}
+    <button class="groovebox-btn groovebox-btn--sm" :aria-label="playback.playing ? 'Stop' : 'Play'" @click="playback.playing ? playback.stop() : playback.play()">
+      <span class="material-symbols-outlined" aria-hidden="true">{{ playback.playing ? 'stop' : 'play_arrow' }}</span>
     </button>
 
     <button
       :class="['groovebox-btn', 'groovebox-btn--sm', { 'is-active': playback.loop }]"
+      aria-label="Loop" :aria-pressed="playback.loop"
       @click="playback.toggleLoop()"
     >
-      &#x1F501;
+      <span class="material-symbols-outlined" aria-hidden="true">repeat</span>
     </button>
 
     <div class="groovebox-playback-tempo">

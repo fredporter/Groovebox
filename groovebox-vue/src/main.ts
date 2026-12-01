@@ -20,6 +20,7 @@ import './styles/usx-standard.css'
 
 // PicoCSS base (shared component framework with uCore)
 import '@picocss/pico/css/pico.css';
+import 'material-symbols/outlined.css';
 
 // Groovebox extensions (depends on var(--usx-*) from USX tokens)
 import './styles/groovebox-extensions.css';

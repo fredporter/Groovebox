@@ -18,14 +18,14 @@
         style="display: block; width: 100%; text-align: left;"
         @click="vault.navigateTree(root.id)"
       >
-        &#x1F4C1; <strong>{{ root.name }}</strong>
+        <span class="material-symbols-outlined" aria-hidden="true">folder</span> <strong>{{ root.name }}</strong>
         <span class="groovebox-lede" style="display: block; font-size: 0.75rem;">{{ root.path }}</span>
       </button>
     </div>
 
     <div v-else class="groovebox-card">
       <div class="mb-2" style="display: flex; align-items: center; gap: 8px;">
-        <button class="groovebox-btn groovebox-btn--sm" @click="backToRoots">&#x2190; Back</button>
+        <button class="groovebox-btn groovebox-btn--sm" @click="backToRoots"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Back</button>
         <span class="groovebox-page-title">{{ currentRootName }}/{{ vault.currentPath }}</span>
       </div>
 
@@ -34,7 +34,7 @@
         class="groovebox-btn groovebox-btn--sm mb-2"
         style="display: block; width: 100%; text-align: left;"
         @click="navigateUp"
-      >&#x2191; ..</button>
+      ><span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span> ..</button>
 
       <button
         v-for="item in vault.items"
@@ -43,7 +43,7 @@
         style="display: block; width: 100%; text-align: left;"
         @click="item.is_dir ? vault.navigateTree(vault.currentRootId!, item.path) : openFile(item.path)"
       >
-        <span>{{ item.is_dir ? '&#x1F4C1;' : '&#x1F4C4;' }}</span>
+        <span>{{ item.is_dir ? '<span class="material-symbols-outlined" aria-hidden="true">folder</span>' : '&#x1F4C4;' }}</span>
         {{ item.name }}
         <span v-if="item.size !== undefined" style="float: right; color: var(--usx-color-on-surface-muted); font-size: 0.75rem;">
           {{ formatSize(item.size) }}
