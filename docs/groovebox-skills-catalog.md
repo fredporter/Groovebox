@@ -31,8 +31,8 @@ Maps Groovebox-native capabilities to uCore skill conventions for MCP discovery 
 | `groovebox.pattern.compile` | `groovebox_pattern_compile` | `POST /api/spec/compile` | No (Groovebox-specific format) |
 | `groovebox.pattern.parse` | `groovebox_pattern_parse` | `POST /api/spec/parse` | No |
 | `groovebox.pattern.save` | `groovebox_pattern_save` | `POST /api/patterns/save` | No |
-| `groovebox.libray.list` | `groovebox_patter_library_list` | `GET /api/patterns` | No |
-| `groovebox.libray.get` | `groovebox_pattern_get` | `GET /api/patterns/{id}` | No |
+| `groovebox.library.list` | `groovebox_pattern_library_list` | `GET /api/patterns` | No |
+| `groovebox.library.get` | `groovebox_pattern_get` | `GET /api/patterns/{id}` | No |
 
 ### Playback & Transport
 

@@ -43,7 +43,7 @@
         style="display: block; width: 100%; text-align: left;"
         @click="item.is_dir ? vault.navigateTree(vault.currentRootId!, item.path) : openFile(item.path)"
       >
-        <span>{{ item.is_dir ? '<span class="material-symbols-outlined" aria-hidden="true">folder</span>' : '&#x1F4C4;' }}</span>
+        <span class="material-symbols-outlined" aria-hidden="true">{{ item.is_dir ? 'folder' : 'description' }}</span>
         {{ item.name }}
         <span v-if="item.size !== undefined" style="float: right; color: var(--usx-color-on-surface-muted); font-size: 0.75rem;">
           {{ formatSize(item.size) }}

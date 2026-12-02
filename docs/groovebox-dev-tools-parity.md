@@ -30,7 +30,7 @@ Maps each Groovebox dev command and diagnostic surface to its uCore equivalent.
 | Type check | `vue-tsc --noEmit` | `vue-tsc --noEmit` | ✅ Same tool |
 | Build | `vite build` | `vite build` | ✅ Same tool |
 | Spool log viewer | `/api/diagnostics/events` | `spool_maintenance` skill | Compatible |
-| Schema drift check | `scripts/check-spool-schema.sh` | Schema validation in CI | ✅ Aligned |
+| Schema drift check | `scripts/check-spool-schema.sh` | Schema validation in CI | ✅ Wired via `run-groovebox-checks.sh` |
 
 ## Workflow Tools
 
@@ -57,5 +57,5 @@ Maps each Groovebox dev command and diagnostic surface to its uCore equivalent.
 | No `surface_repair` equivalent | Patterns self-heal on parse via `spec_parser.py` |
 | No `ucore_secret_get/list` | Not needed — Groovebox has no secrets management |
 | No skill scheduler | Defer to uCore snackmachine for scheduled exports |
-| No `/api/mcp/tools` dynamic discovery | Static `mcp-groovebox-manifest.json` suffices; dynamic can be added |
-| CI schema drift check not wired to GitHub Actions | `scripts/check-spool-schema.sh` exists; needs `.github/workflows/` integration |
+| `/api/mcp/tools` discovery | `GET /api/mcp/tools` added to `app/main.py` — serves `mcp-groovebox-manifest.json` ✅ |
+| CI schema drift check | `scripts/check-spool-schema.sh` called by `run-groovebox-checks.sh` which is invoked by `validate.yml` — ✅ wired |

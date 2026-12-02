@@ -1,7 +1,7 @@
 ---
 title: "Groovebox Dev Plan (uCore Integration + Tasker Flow)"
-status: active
-last_updated: 2026-07-08T12:00:00+10:00
+status: complete
+last_updated: 2026-12-02T00:00:00+10:00
 category: planning
 tags: [groovebox, ucore, tasker, usx, mcp]
 description: "Execution plan for integrating Groovebox with uCore developer tools, tasker dev-flow, USX Vue style kit, skills, and snackbar/MCP surfaces."

@@ -437,6 +437,18 @@ def session_save(payload: SessionSavePayload) -> dict[str, object]:
     return save_session(payload.name, compiled)
 
 
+# ── MCP Tool Discovery ────────────────────────────────────────────
+
+
+@app.get("/api/mcp/tools")
+def mcp_tools() -> dict[str, object]:
+    """MCP tool discovery endpoint — serves the static Groovebox manifest."""
+    manifest_path = REPO_ROOT / "backend" / "mcp" / "mcp-groovebox-manifest.json"
+    if not manifest_path.is_file():
+        raise HTTPException(status_code=404, detail="MCP manifest not found")
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
 # ── Interchange / USXD ────────────────────────────────────────────
 
 
