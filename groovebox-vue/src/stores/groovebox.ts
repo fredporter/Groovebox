@@ -83,7 +83,11 @@ export const useGrooveboxStore = defineStore('groovebox', () => {
       const result = await api.savePattern(name, md);
       compiled.value = result.compiled;
       playback.value = result.playback;
-      snackbar.show(`Saved: "${name}"`, 'success');
+      snackbar.showFromPayload(result, {
+        message: `Saved: "${name}"`,
+        type: 'success',
+        source: 'skill:groovebox_pattern_save',
+      });
       return result;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Save failed';
@@ -100,7 +104,11 @@ export const useGrooveboxStore = defineStore('groovebox', () => {
       patternName.value = result.name ?? '';
       compiled.value = result.compiled;
       playback.value = result.playback;
-      snackbar.show(`Loaded: "${result.name}"`, 'success');
+      snackbar.showFromPayload(result, {
+        message: `Loaded: "${result.name}"`,
+        type: 'success',
+        source: 'skill:groovebox_pattern_get',
+      });
       return result;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Load failed';

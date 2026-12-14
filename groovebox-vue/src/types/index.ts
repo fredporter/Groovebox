@@ -171,6 +171,24 @@ export interface SnackbarItem {
   status?: 'pending' | 'delivered' | 'failed';
 }
 
+/**
+ * Server-originated snackbar envelope (app/event_envelope.py). Carries both
+ * vocabularies: frontend ``type`` and spool ``level`` (debug|info|warn|error).
+ * ``timestamp`` is ISO-8601; the store maps it to epoch-ms for SnackbarItem.
+ */
+export interface SnackbarEnvelope {
+  id: string;
+  schema: 'udos-groovebox-snackbar/v0' | string;
+  message: string;
+  type: SnackbarItem['type'];
+  level: 'debug' | 'info' | 'warn' | 'error';
+  source: string;
+  module: string;
+  tags: string[];
+  timestamp: string;
+  status: 'pending' | 'delivered' | 'failed';
+}
+
 // ── Diagnostics / Spool ─────────────────────────────────────────────
 
 export interface SpoolEvent {

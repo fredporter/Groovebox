@@ -43,7 +43,11 @@ export const useSongscribeStore = defineStore('songscribe', () => {
     loading.value = true;
     try {
       const result = await api.startSongscribeDocker();
-      snackbar.show('Songscribe Docker started', 'success');
+      snackbar.showFromPayload(result, {
+        message: 'Songscribe Docker started',
+        type: 'success',
+        source: 'skill:groovebox_songscribe_docker_start',
+      });
       return result;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Failed to start Docker';
@@ -59,7 +63,11 @@ export const useSongscribeStore = defineStore('songscribe', () => {
     loading.value = true;
     try {
       const result = await api.stopSongscribeDocker();
-      snackbar.show('Songscribe Docker stopped', 'info');
+      snackbar.showFromPayload(result, {
+        message: 'Songscribe Docker stopped',
+        type: 'info',
+        source: 'skill:groovebox_songscribe_docker_stop',
+      });
       return result;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Failed to stop Docker';
@@ -75,7 +83,11 @@ export const useSongscribeStore = defineStore('songscribe', () => {
     loading.value = true;
     try {
       runtimeStatus.value = await api.startSongscribeRuntime(mode);
-      snackbar.show(`Songscribe runtime started (${mode})`, 'success');
+      snackbar.showFromPayload(runtimeStatus.value, {
+        message: `Songscribe runtime started (${mode})`,
+        type: 'success',
+        source: 'skill:groovebox_songscribe_runtime_started',
+      });
       return runtimeStatus.value;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Failed to start runtime';
@@ -91,7 +103,11 @@ export const useSongscribeStore = defineStore('songscribe', () => {
     loading.value = true;
     try {
       runtimeStatus.value = await api.stopSongscribeRuntime(mode);
-      snackbar.show('Songscribe runtime stopped', 'info');
+      snackbar.showFromPayload(runtimeStatus.value, {
+        message: 'Songscribe runtime stopped',
+        type: 'info',
+        source: 'skill:groovebox_songscribe_runtime_stopped',
+      });
       return runtimeStatus.value;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Failed to stop runtime';

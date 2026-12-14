@@ -45,15 +45,21 @@ async function doExport(format: string) {
   }
   exporting.value = true;
   try {
+    let result: Awaited<ReturnType<typeof api.exportMidiFile>>;
     switch (format) {
-      case 'midi': await api.exportMidiFile(groovebox.markdown); break;
-      case 'wav': await api.exportWavFile(groovebox.markdown); break;
-      case 'notation': await api.exportNotationFile(groovebox.markdown); break;
-      case 'mml': await api.exportMmlFile(groovebox.markdown); break;
-      case 'musicxml': await api.exportMusicXmlFile(groovebox.markdown); break;
+      case 'midi': result = await api.exportMidiFile(groovebox.markdown); break;
+      case 'wav': result = await api.exportWavFile(groovebox.markdown); break;
+      case 'notation': result = await api.exportNotationFile(groovebox.markdown); break;
+      case 'mml': result = await api.exportMmlFile(groovebox.markdown); break;
+      case 'musicxml': result = await api.exportMusicXmlFile(groovebox.markdown); break;
+      default: result = await api.exportMidiFile(groovebox.markdown); break;
     }
     lastExport.value = `${format.toUpperCase()} exported at ${new Date().toLocaleTimeString()}`;
-    snackbar.show(`${format.toUpperCase()} export complete`, 'success');
+    snackbar.showFromPayload(result, {
+      message: `${format.toUpperCase()} export complete`,
+      type: 'success',
+      source: `skill:groovebox_export_${format}`,
+    });
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : 'Export failed';
     snackbar.show(msg, 'error');
