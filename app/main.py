@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.bootstrap_status import bootstrap_status
+from app.event_envelope import build_snackbar_envelope
 from app.export_store import save_export_file
 from app.exports import build_midi_export, build_midi_file, build_mml_export, build_musicxml_export, build_notation_export, build_wav_file
 from app.pattern_library import get_pattern, load_library, save_pattern_document
@@ -129,13 +130,37 @@ def _assert_can_control_songscribe_docker(request: Request) -> None:
 @app.post("/api/songscribe/docker/start")
 def songscribe_docker_start_route(request: Request) -> dict[str, object]:
     _assert_can_control_songscribe_docker(request)
-    return songscribe_docker_start(REPO_ROOT)
+    result = songscribe_docker_start(REPO_ROOT)
+    ok = bool(result.get("ok"))
+    return {
+        **result,
+        "snackbar": build_snackbar_envelope(
+            "Songscribe Docker started" if ok else "Songscribe Docker failed to start",
+            source="skill:groovebox_songscribe_docker_start",
+            module="songscribe.docker",
+            level="info" if ok else "error",
+            type="success" if ok else "error",
+            tags=["songscribe", "docker", "start"],
+        ),
+    }
 
 
 @app.post("/api/songscribe/docker/stop")
 def songscribe_docker_stop_route(request: Request) -> dict[str, object]:
     _assert_can_control_songscribe_docker(request)
-    return songscribe_docker_stop(REPO_ROOT)
+    result = songscribe_docker_stop(REPO_ROOT)
+    ok = bool(result.get("ok"))
+    return {
+        **result,
+        "snackbar": build_snackbar_envelope(
+            "Songscribe Docker stopped" if ok else "Songscribe Docker failed to stop",
+            source="skill:groovebox_songscribe_docker_stop",
+            module="songscribe.docker",
+            level="info" if ok else "error",
+            type="success" if ok else "error",
+            tags=["songscribe", "docker", "stop"],
+        ),
+    }
 
 
 @app.get("/api/songscribe/runtime")
@@ -143,18 +168,52 @@ def songscribe_runtime_info() -> dict[str, object]:
     return songscribe_runtime_status(REPO_ROOT)
 
 
+def _runtime_snackbar(result: dict[str, object], action: str, mode: str) -> dict[str, object]:
+    """Snackbar envelope for a runtime start/stop result (ok-driven type)."""
+    ok = result.get("ok")
+    mode_label = str(result.get("runtime_mode") or mode)
+    if ok:
+        return build_snackbar_envelope(
+            f"Songscribe runtime {action} ({mode_label})",
+            source=f"skill:groovebox_songscribe_runtime_{action}",
+            module="songscribe.runtime",
+            level="info",
+            type="success" if action == "started" else "info",
+            tags=["songscribe", "runtime", action, mode_label],
+        )
+    if ok is False:
+        return build_snackbar_envelope(
+            f"Songscribe runtime {action} failed ({mode_label}): {result.get('detail') or result.get('status') or 'unknown error'}",
+            source=f"skill:groovebox_songscribe_runtime_{action}",
+            module="songscribe.runtime",
+            level="error",
+            type="error",
+            tags=["songscribe", "runtime", action, mode_label],
+        )
+    return build_snackbar_envelope(
+        f"Songscribe runtime {action} ({mode_label})",
+        source=f"skill:groovebox_songscribe_runtime_{action}",
+        module="songscribe.runtime",
+        level="info",
+        type="info",
+        tags=["songscribe", "runtime", action, mode_label],
+    )
+
+
 @app.post("/api/songscribe/runtime/start")
 def songscribe_runtime_start_route(request: Request, mode: str = "local") -> dict[str, object]:
     if mode.lower() in ("docker", "auto"):
         _assert_can_control_songscribe_docker(request)
-    return songscribe_runtime_start(REPO_ROOT, mode=mode)
+    result = songscribe_runtime_start(REPO_ROOT, mode=mode)
+    return {**result, "snackbar": _runtime_snackbar(result, "started", mode)}
 
 
 @app.post("/api/songscribe/runtime/stop")
 def songscribe_runtime_stop_route(request: Request, mode: str = "local") -> dict[str, object]:
     if mode.lower() in ("docker", "auto"):
         _assert_can_control_songscribe_docker(request)
-    return songscribe_runtime_stop(REPO_ROOT, mode=mode)
+    result = songscribe_runtime_stop(REPO_ROOT, mode=mode)
+    return {**result, "snackbar": _runtime_snackbar(result, "stopped", mode)}
 
 
 # ── Workspaces ────────────────────────────────────────────────────
@@ -271,6 +330,18 @@ def spec_compile(payload: MarkdownPayload) -> dict[str, object]:
 # ── Exports ───────────────────────────────────────────────────────
 
 
+def _export_file_snackbar(format_name: str, pattern_id: str, saved: dict[str, object]) -> dict[str, object]:
+    """Snackbar envelope for a completed file export."""
+    return build_snackbar_envelope(
+        f"{format_name.upper()} export complete: {saved.get('path')}",
+        source=f"skill:groovebox_export_{format_name}",
+        module="export",
+        level="info",
+        type="success",
+        tags=["export", format_name, str(pattern_id)],
+    )
+
+
 @app.post("/api/exports/midi")
 def midi_export(payload: MarkdownPayload) -> dict[str, object]:
     parsed = parse_markdown_spec(payload.markdown)
@@ -292,6 +363,7 @@ def midi_export_file(payload: MarkdownPayload) -> dict[str, object]:
         "title": compiled["title"],
         "tempo": compiled["tempo"],
         **saved,
+        "snackbar": _export_file_snackbar("midi", str(compiled["pattern_id"]), saved),
     }
 
 
@@ -308,6 +380,7 @@ def wav_export_file(payload: MarkdownPayload) -> dict[str, object]:
         "title": compiled["title"],
         "tempo": compiled["tempo"],
         **saved,
+        "snackbar": _export_file_snackbar("wav", str(compiled["pattern_id"]), saved),
     }
 
 
@@ -323,6 +396,7 @@ def notation_export_file(payload: MarkdownPayload) -> dict[str, object]:
         "pattern_id": compiled["pattern_id"],
         "title": compiled["title"],
         **saved,
+        "snackbar": _export_file_snackbar("notation", str(compiled["pattern_id"]), saved),
     }
 
 
@@ -341,6 +415,7 @@ def mml_export_file(payload: MarkdownPayload) -> dict[str, object]:
         "pattern_id": compiled["pattern_id"],
         "title": compiled["title"],
         **saved,
+        "snackbar": _export_file_snackbar("mml", str(compiled["pattern_id"]), saved),
     }
 
 
@@ -359,6 +434,7 @@ def musicxml_export_file(payload: MarkdownPayload) -> dict[str, object]:
         "pattern_id": compiled["pattern_id"],
         "title": compiled["title"],
         **saved,
+        "snackbar": _export_file_snackbar("musicxml", str(compiled["pattern_id"]), saved),
     }
 
 

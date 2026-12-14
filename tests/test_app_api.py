@@ -280,6 +280,25 @@ arrangement: intro*1, verse*1
             self.assertTrue(payload["ok"])
             self.assertEqual(payload["runtime_mode"], "local")
             start_mock.assert_called_once()
+            snackbar = payload["snackbar"]
+            self.assertEqual(snackbar["source"], "skill:groovebox_songscribe_runtime_started")
+            self.assertEqual(snackbar["type"], "success")
+            self.assertEqual(snackbar["level"], "info")
+            self.assertEqual(snackbar["status"], "pending")
+            self.assertTrue(snackbar["id"])
+
+    def test_songscribe_runtime_start_failed_envelope(self) -> None:
+        with mock.patch(
+            "app.main.songscribe_runtime_start",
+            return_value={"ok": False, "runtime_mode": "local", "status": "missing-repo", "detail": "songscribe repo missing"},
+        ):
+            response = self.client.post("/api/songscribe/runtime/start")
+            self.assertEqual(response.status_code, 200)
+            snackbar = response.json()["snackbar"]
+            self.assertEqual(snackbar["type"], "error")
+            self.assertEqual(snackbar["level"], "error")
+            self.assertIn("failed", snackbar["message"])
+            self.assertIn("songscribe repo missing", snackbar["message"])
 
     def test_songscribe_runtime_start_docker(self) -> None:
         with mock.patch.dict(os.environ, {"GROOVEBOX_DOCKER_CONTROL": "1"}, clear=False):
@@ -304,6 +323,39 @@ arrangement: intro*1, verse*1
             self.assertTrue(payload["ok"])
             self.assertEqual(payload["runtime_mode"], "local")
             stop_mock.assert_called_once()
+            snackbar = payload["snackbar"]
+            self.assertEqual(snackbar["source"], "skill:groovebox_songscribe_runtime_stopped")
+            self.assertEqual(snackbar["type"], "info")
+            self.assertEqual(snackbar["level"], "info")
+
+    def test_songscribe_docker_start_envelope(self) -> None:
+        with mock.patch.dict(os.environ, {"GROOVEBOX_DOCKER_CONTROL": "1"}, clear=False):
+            with mock.patch(
+                "app.main.songscribe_docker_start",
+                return_value={"ok": True, "returncode": 0, "stdout": "", "stderr": ""},
+            ):
+                response = self.client.post("/api/songscribe/docker/start")
+                self.assertEqual(response.status_code, 200)
+                payload = response.json()
+                self.assertTrue(payload["ok"])
+                self.assertEqual(payload["returncode"], 0)
+                snackbar = payload["snackbar"]
+                self.assertEqual(snackbar["source"], "skill:groovebox_songscribe_docker_start")
+                self.assertEqual(snackbar["module"], "songscribe.docker")
+                self.assertEqual(snackbar["type"], "success")
+
+    def test_songscribe_docker_stop_failed_envelope(self) -> None:
+        with mock.patch.dict(os.environ, {"GROOVEBOX_DOCKER_CONTROL": "1"}, clear=False):
+            with mock.patch(
+                "app.main.songscribe_docker_stop",
+                return_value={"ok": False, "returncode": 1, "stdout": "", "stderr": "boom"},
+            ):
+                response = self.client.post("/api/songscribe/docker/stop")
+                self.assertEqual(response.status_code, 200)
+                snackbar = response.json()["snackbar"]
+                self.assertEqual(snackbar["type"], "error")
+                self.assertEqual(snackbar["level"], "error")
+                self.assertIn("failed to stop", snackbar["message"])
 
     def test_songscribe_bridge(self) -> None:
         response = self.client.post(
@@ -340,6 +392,16 @@ arrangement: intro*1, verse*1
         self.assertEqual(payload["format"], "midi-file")
         self.assertTrue(payload["path"].endswith("demo.mid"))
         self.assertGreater(payload["bytes_written"], 0)
+        snackbar = payload["snackbar"]
+        self.assertEqual(snackbar["schema"], "udos-groovebox-snackbar/v0")
+        self.assertEqual(snackbar["source"], "skill:groovebox_export_midi")
+        self.assertEqual(snackbar["module"], "export")
+        self.assertEqual(snackbar["type"], "success")
+        self.assertEqual(snackbar["level"], "info")
+        self.assertEqual(snackbar["status"], "pending")
+        self.assertTrue(snackbar["id"])
+        self.assertIn("+00:00", snackbar["timestamp"])
+        self.assertIn("demo.mid", snackbar["message"])
         midi_path = self.repo_root / payload["path"]
         if midi_path.exists():
             self.assertEqual(midi_path.read_bytes()[:4], b"MThd")
