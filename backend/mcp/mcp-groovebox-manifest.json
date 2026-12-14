@@ -4,10 +4,12 @@
   "description": "Groovebox MCP tool surfaces — pattern compilation, playback, export, Songscribe bridge, and diagnostics",
   "tools": [
     "groovebox_health",
+    "groovebox_bootstrap_status",
     "groovebox_pattern_compile",
     "groovebox_pattern_parse",
     "groovebox_pattern_save",
     "groovebox_pattern_library_list",
+    "groovebox_pattern_get",
     "groovebox_playback_preview",
     "groovebox_export_midi",
     "groovebox_export_wav",

@@ -93,7 +93,7 @@ tasks:
     priority: "high"
     lane: "skills-mcp"
     tags: ["skills", "catalog", "ucore"]
-    notes: "docs/groovebox-skills-catalog.md — 25 skills mapped to endpoints + uCore compatibility labels"
+    notes: "docs/groovebox-skills-catalog.md — 27 skills mapped to endpoints + uCore compatibility labels"
 
   - uid: "task.groovebox.skills-mcp.002"
     title: "Add MCP manifest entries for Groovebox tool surfaces"
@@ -101,7 +101,7 @@ tasks:
     priority: "high"
     lane: "skills-mcp"
     tags: ["mcp", "manifest", "tools"]
-    notes: "backend/mcp/mcp-groovebox-manifest.json with 25 tools"
+    notes: "backend/mcp/mcp-groovebox-manifest.json with 27 tools"
 
   - uid: "task.groovebox.skills-mcp.003"
     title: "Wire skill execution telemetry into spool events"
