@@ -75,6 +75,20 @@ parallel service stack.
 - Prioritize stable event shape over transport details so local-only and
   Docker-compat modes share one service contract.
 
+### Landed adapter seam (Phase 2)
+
+- **Spool adapter:** `app/service_adapters.py` (`SpoolAdapter` protocol,
+  `LocalSpoolAdapter` default) fronts `app/spool_writer.py`. `export_store`,
+  `songscribe_runtime`, and `songscribe_docker` emit through `emit_event()`;
+  the spool dir is injectable for tests. Default behaviour is unchanged:
+  same `sessions/spool/groovebox-events.jsonl` file and SPOOL_SPEC shape.
+- **Feed adapter:** `FeedAdapter` protocol with `LocalFileFeedAdapter`
+  (JSONL under `sessions/feed/`) as the local-only implementation. No network
+  or uCore calls; `emit_event()` mirrors to a feed only when one is supplied.
+- **Snackbar envelopes:** runtime/docker and file-export responses carry an
+  additive `snackbar` envelope (`app/event_envelope.py`) so the Vue surface
+  can render server-correlated notifications alongside spool events.
+
 ## Sample library and uDOS feed / spool
 
 Songscribe/Groovebox need an **offline-first sample and sound library** with:

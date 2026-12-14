@@ -107,11 +107,30 @@ All spool events emitted by Groovebox follow the uCore SPOOL_SPEC contract:
 | `songscribe.docker` | start/stop, success/failure | Docker compose up/down |
 | `songscribe.runtime` | start/stop (local, docker, auto, docker-fallback) | Runtime lifecycle changes |
 
+## Snackbar Envelopes (Phase 2)
+
+Runtime start/stop, Docker start/stop, and file-export responses carry an
+additive `snackbar` envelope (`udos-groovebox-snackbar/v0`, built by
+`app/event_envelope.py`):
+
+```
+{id, message, type: info|success|warning|error,
+ level: debug|info|warn|error, source: skill:groovebox_*,
+ module, tags, timestamp: ISO8601, status: pending}
+```
+
+Envelope `level` uses spool vocabulary and `type` the frontend vocabulary
+(`warn` ↔ `warning`, `success` ↔ `info` level). The Vue snackbar store
+renders the envelope with its server id/source and marks it `delivered`;
+producers without a server envelope fall back to a local message, so each
+operation shows exactly one snackbar. There is still no `POST /api/snacks`
+persistence — spool events remain the backend audit trail.
+
 ## Compatibility Gap Analysis
 
 | Gap | Resolution |
 |-----|-----------|
 | Groovebox has no `ucore_surface_repair` equivalent | Pattern repairs handled by `spec_parser.py` on parse |
 | Groovebox has no built-in skill scheduler | Defer to uCore snackmachine scheduler for scheduled exports |
-| Snackbar store is frontend-only (no `/api/snacks` POST) | Groovebox snackbar is UI-only; spool events serve as backend audit trail |
-| No `/api/mcp/tools` discovery endpoint | MCP manifest serves as static discovery; dynamic discovery can be added |
+| Snackbar store is frontend-only (no `/api/snacks` POST) | Partially closed (Phase 2): server envelopes ride runtime/docker/file-export responses via `app/event_envelope.py`; no `/api/snacks` persistence — spool events remain the backend audit trail |
+| No `/api/mcp/tools` discovery endpoint | Closed: `GET /api/mcp/tools` serves `backend/mcp/mcp-groovebox-manifest.json` |
