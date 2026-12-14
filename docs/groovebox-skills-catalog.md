@@ -10,6 +10,8 @@ tags: [groovebox, skills, mcp, ucore]
 
 Maps Groovebox-native capabilities to uCore skill conventions for MCP discovery and tool routing.
 
+Frozen spool/feed event shapes: [`groovebox-service-contracts.md`](groovebox-service-contracts.md).
+
 ## Skill Taxonomy
 
 | Category | uCore Prefix | Groovebox Prefix |

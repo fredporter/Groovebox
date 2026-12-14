@@ -8,11 +8,11 @@
 | **License**         | [MIT](LICENSE)                                                                                                |
 | **Repository**      | [github.com/fredporter/Groovebox](https://github.com/fredporter/Groovebox)                              |
 | **Quick start**     | **[`QUICKSTART.md`](QUICKSTART.md)** (about five minutes)                                                     |
-| **Learning intake** | **[`docs/learning/README.md`](docs/learning/README.md)** (Sonic-style hub: beginner path + public uDos links) |
+| **Docs index** | **[`docs/README.md`](docs/README.md)** (reference map: contracts, catalog, activation) |
 
 **Family context:** this repo **versions independently**. Public uDos governance and teaching surfaces: [uDosDev](https://github.com/fredporter/uDosDev), [AppStoreDocs](https://github.com/fredporter/AppStoreDocs) (`docs/public/`). Optional local sibling: `uDosConnect/uDosDev` when you have it checked out.
 
-**Contributing:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Public posture:** [`docs/PUBLIC.md`](docs/PUBLIC.md)
+**Public posture:** [`docs/PUBLIC.md`](docs/PUBLIC.md)
 
 ---
 
@@ -98,11 +98,11 @@ when developing those packages. See **`docs/groovebox-songscribe-convergence.md`
 
 ## Maintainer workflow
 
-- **`AGENTS.md`** — agent / Cursor map · **`DEV.md`** — commands · **`TASKS.md`** — backlog · **`docs/dev/WORKFLOW.md`** — `.local/` / compost discipline
+- [`.tasker.dev-flow.yaml`](.tasker.dev-flow.yaml) — dev-flow lanes/sprint tracker · [`docs/groovebox-service-contracts.md`](docs/groovebox-service-contracts.md) — spool/feed contracts · [`docs/groovebox-skills-catalog.md`](docs/groovebox-skills-catalog.md) — skill inventory + MCP naming map · [`scripts/run-groovebox-checks.sh`](scripts/run-groovebox-checks.sh) — validation entrypoint · [`QUICKSTART.md`](QUICKSTART.md) — five-minute start
 
 ## Activation
 
-The repo activation path is documented in `docs/activation.md`.
+The repo activation path is documented in `docs/GROOVEBOX_ACTIVATION.md`.
 
 Run the current repo validation entrypoint with:
 

@@ -18,10 +18,8 @@ Use this order if you are new:
 | Step | Doc                                                                                             |
 | ---- | ----------------------------------------------------------------------------------------------- |
 | 0    | [`QUICKSTART.md`](../QUICKSTART.md) — run the UI fast                                           |
-| 1    | [`learning/README.md`](learning/README.md) — **hub**: public uDos links + path                  |
 | 2    | [`PUBLIC.md`](PUBLIC.md) — OSS posture, audience, privacy                                       |
-| 3    | [`getting-started.md`](getting-started.md) — Songscribe clone, Docker                           |
-| 4    | [`wiki/unit-01-groovebox-basics.md`](../wiki/unit-01-groovebox-basics.md) — First learning unit |
+| 3    | [`GROOVEBOX_GETTING_STARTED.md`](GROOVEBOX_GETTING_STARTED.md) — Songscribe clone, Docker                           |
 
 ## Sonic / library alignment
 
@@ -31,36 +29,36 @@ Use this order if you are new:
 
 ## Reference (stable)
 
-- `getting-started.md`
-- `activation.md`
+- `GROOVEBOX_GETTING_STARTED.md`
+- `GROOVEBOX_ACTIVATION.md`
 - `GROOVEBOX_DEV_PLAN.md`
 - `product-checklist.md`
 - `sound-library.md`
 - `songscribe-contract.md`
-- `songscribe-isolate-audio.md` (stem split API + env)
 - `groovebox-songscribe-convergence.md` (shared UI / library / rights roadmap)
+- `groovebox-service-contracts.md` (frozen spool/feed contracts)
+- `groovebox-skills-catalog.md` (skill inventory + MCP naming map)
 - `docker-posture.md`
-- `architecture.md`
-- `boundary.md`
+- `GROOVEBOX_ARCHITECTURE.md`
+- `GROOVEBOX_BOUNDARY.md`
 - `examples.md`
 
 ## Core references
 
 - `reference-notes.md`
 
-## Developer workflow (`docs/dev/`)
+## Developer workflow
 
-- `.tasker.dev-flow.yaml` — canonical active dev-plan lane and sprint tracker
-- `dev/WORKFLOW.md` — UDN zones (`.local/`, `TASKS.md`, `.compost/`)
-- `dev/TASK.md` — checkbox task syntax for root `TASKS.md`
-- `dev/CURSOR_COMPLETION_CHECKLIST.md` — milestone gate
-
-Repo root: **`AGENTS.md`**, **`DEV.md`**, **`TASKS.md`**, **`CONTRIBUTING.md`**.
+- [`.tasker.dev-flow.yaml`](../.tasker.dev-flow.yaml) — historical completed sprint (12/12) lane tracker
+- [`groovebox-service-contracts.md`](groovebox-service-contracts.md) — frozen spool/feed event contracts
+- [`groovebox-skills-catalog.md`](groovebox-skills-catalog.md) — skill inventory + MCP naming map
+- [`../scripts/run-groovebox-checks.sh`](../scripts/run-groovebox-checks.sh) — validation entrypoint (pytest + spool schema + Vue build)
+- [`../QUICKSTART.md`](../QUICKSTART.md) — five-minute start
 
 ## Zones
 
 - **`/docs`** — normative reference (this folder)
-- **`/wiki`** — short learning units and how-tos
-- **`@dev/`** — maintainer planning drafts (see `@dev/README.md`)
 
-Keep stable reference here. Keep forward-looking planning in `@dev/` (repo root) and tracked engineering intent in **`TASKS.md`**.
+Keep stable reference here. Sprint/lane state lives in
+[`.tasker.dev-flow.yaml`](../.tasker.dev-flow.yaml); forward-looking
+planning lives in uEngineering.

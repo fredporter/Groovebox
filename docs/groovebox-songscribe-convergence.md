@@ -85,6 +85,9 @@ parallel service stack.
 - **Feed adapter:** `FeedAdapter` protocol with `LocalFileFeedAdapter`
   (JSONL under `sessions/feed/`) as the local-only implementation. No network
   or uCore calls; `emit_event()` mirrors to a feed only when one is supplied.
+- **Frozen contracts (Phase 1):** spool/feed event shapes are frozen in
+  [`groovebox-service-contracts.md`](groovebox-service-contracts.md)
+  (local-only feed v0, no transport).
 - **Snackbar envelopes:** runtime/docker and file-export responses carry an
   additive `snackbar` envelope (`app/event_envelope.py`) so the Vue surface
   can render server-correlated notifications alongside spool events.
@@ -133,6 +136,6 @@ optional `sample_refs` / `provenance` blocks as the library lands.
 
 ## Immediate operator checklist
 
-1. Stem isolation: [songscribe-isolate-audio.md](songscribe-isolate-audio.md)
+1. Stem isolation: see `containers/songscribe/overrides/utils/isolateAudio.ts`
 2. Songscribe API: run **songscribe-api** + `.env.local`
 3. After upstream pull: `bash scripts/apply-songscribe-groovebox-overrides.sh`
