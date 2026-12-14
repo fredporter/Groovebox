@@ -16,6 +16,10 @@
   --groovebox-spacing: var(--usx-spacing-lg);
   --groovebox-spacing-sm: var(--usx-spacing-sm);
   --groovebox-spacing-lg: var(--usx-spacing-xl);
+  /* Snackbar tokens (mirror packages/design-tokens/groovebox-tokens.css) */
+  --groovebox-snack-max-width: 400px;
+  --groovebox-snack-offset: var(--usx-spacing-lg);
+  --groovebox-snack-z: 9999;
 }
 
 /* ─── Surface Container ───────────────────────────────────────── */
@@ -509,13 +513,13 @@
 /* ─── Snackbar Host ──────────────────────────────────────────── */
 .groovebox-snackbar-host {
   position: fixed;
-  bottom: var(--groovebox-spacing-lg);
-  right: var(--groovebox-spacing-lg);
-  z-index: 9999;
+  bottom: var(--groovebox-snack-offset);
+  right: var(--groovebox-snack-offset);
+  z-index: var(--groovebox-snack-z);
   display: flex;
   flex-direction: column;
   gap: var(--groovebox-spacing-sm);
-  max-width: 400px;
+  max-width: var(--groovebox-snack-max-width);
 }
 
 .groovebox-snack {
