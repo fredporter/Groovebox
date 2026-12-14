@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from app.spool_writer import write_spool_event
+from app.service_adapters import emit_event
 
 
 def _repo_root() -> Path:
@@ -22,7 +22,7 @@ def save_export_file(name: str, content: bytes) -> dict[str, object]:
         "path": str(path.relative_to(_repo_root())),
         "bytes_written": len(content),
     }
-    write_spool_event(
+    emit_event(
         module="export",
         level="info",
         message=f"Exported {name} ({len(content)} bytes)",
