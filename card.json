@@ -1,0 +1,11 @@
+{
+  "schema": "udos.ui-hub-card/1",
+  "id": "groovebox",
+  "title": "Groovebox",
+  "description": "DJ and music hardware",
+  "icon": "album",
+  "kind": "surface",
+  "route": "/groovebox",
+  "owner": "Groovebox",
+  "repository": "https://github.com/fredporter/Groovebox"
+}
