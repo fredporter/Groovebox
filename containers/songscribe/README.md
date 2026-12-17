@@ -50,3 +50,5 @@ bash scripts/apply-songscribe-groovebox-overrides.sh
 ```
 
 See **`docs/songscribe-isolate-audio.md`** in this repo.
+
+Upstream repo lives in ~/Code/Depot/songscribe-repo (third-party, Depot rule). Groovebox keeps only compose, overrides and patches.
