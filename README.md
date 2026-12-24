@@ -10,7 +10,10 @@
 | **Quick start**     | **[`QUICKSTART.md`](QUICKSTART.md)** (about five minutes)                                                     |
 | **Docs index** | **[`docs/README.md`](docs/README.md)** (reference map: contracts, catalog, activation) |
 
-**Family context:** this repo **versions independently**. Public uDos governance and teaching surfaces: [uDosDev](https://github.com/fredporter/uDosDev), [AppStoreDocs](https://github.com/fredporter/AppStoreDocs) (`docs/public/`). Optional local sibling: `uDosConnect/uDosDev` when you have it checked out.
+**Family context:** this repo **versions independently** as a
+standalone companion in the MarkSmith family. On Fred's family hosts
+it is installed alongside the family (see QUICKSTART); it does not
+require MarkSmith to run.
 
 **Public posture:** [`docs/PUBLIC.md`](docs/PUBLIC.md)
 
@@ -110,8 +113,9 @@ Run the current repo validation entrypoint with:
 bash scripts/run-groovebox-checks.sh
 ```
 
-Run the local UI with:
+Run the local UI with (canonical venv on family hosts — see
+QUICKSTART for the current dependency gap on dell-mint):
 
 ```bash
-bash scripts/run-groovebox-ui.sh
+PYTHONPATH=. ~/Code/MarkSmith/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8766
 ```
