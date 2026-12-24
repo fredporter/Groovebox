@@ -20,3 +20,14 @@ containers/songscribe/models/
 .groovebox-local/
 # Local session runtime output (event spool, compiled and exported bundles)
 sessions/
+
+# Secret baseline (Snackbar Secret Store rule, 2026-12-24)
+.env
+.env.*
+!.env.example
+secrets.enc
+*.enc
+*.age
+*.pem
+*.key
+secure.md
