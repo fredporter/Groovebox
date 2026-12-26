@@ -1,0 +1,423 @@
+/* ═══════════════════════════════════════════════════════════════════
+   usx-prose.css — the Prose contract
+   ═══════════════════════════════════════════════════════════════════
+   Markdown and longform rendering for every uDos surface.
+   Implements PROSE-STANDARDS.md on the --usx-* token set only:
+   no colour literals, no platform-only font references, no theme fork.
+
+   Import after usx-standard.css. Layered with usx-standard.css, which
+   also carries the measure rule for .usx-prose / .prose.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Reader controls and body share one track. Only independent groups
+   use multiple columns, so paragraphs keep their document order. */
+.usx-prose-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--usx-spacing-md);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: var(--usx-prose-width);
+  margin-inline: auto;
+  padding: clamp(var(--usx-spacing-md), 4vw, calc(var(--usx-spacing-2xl) * 1.5));
+}
+.usx-prose-frame > *, .usx-prose-columns > * { min-inline-size: 0; }
+.usx-prose-frame > .usx-prose { inline-size: 100%; }
+
+.usx-prose-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--usx-prose-width) / 2)), 1fr));
+  gap: var(--usx-spacing-md);
+  align-items: start;
+}
+
+.usx-prose,
+.prose {
+  /* Measure: 70–72ch per PROSE-STANDARDS.md §1 */
+  max-inline-size: var(--usx-prose-width);
+  margin-inline: auto;
+
+  /* Reading stack: bundled Inter / Merriweather / JetBrains Mono */
+  font-family: var(--usx-font-family-reading, var(--usx-font-family-serif));
+  font-size: var(--usx-font-size-base);
+  line-height: var(--usx-line-height-relaxed);
+  color: var(--usx-color-on-surface);
+  overflow-wrap: break-word;
+}
+
+.usx-prose--full,
+.usx-prose.usx-prose--full {
+  max-inline-size: none;
+}
+
+/* ─── Headings: 1.25–1.35 line height, never tighter than the body ── */
+.usx-prose h1,
+.usx-prose h2,
+.usx-prose h3,
+.usx-prose h4,
+.usx-prose h5,
+.usx-prose h6 {
+  margin-block: var(--usx-spacing-lg) var(--usx-spacing-sm);
+  color: var(--usx-color-on-surface);
+  font-family: var(--usx-font-family-ui, var(--usx-font-family-sans));
+  font-weight: var(--usx-font-weight-semibold);
+  line-height: var(--usx-line-height-tight);
+  letter-spacing: var(--usx-letter-spacing-tight);
+  text-wrap: balance;
+}
+
+.usx-prose h1 {
+  font-size: var(--usx-font-size-2xl);
+}
+
+.usx-prose h2 {
+  padding-block-end: var(--usx-spacing-xs);
+  border-block-end: var(--usx-border-width) solid var(--usx-color-border-light);
+  font-size: var(--usx-font-size-xl);
+}
+
+.usx-prose h3 {
+  font-size: var(--usx-font-size-lg);
+}
+
+.usx-prose h4,
+.usx-prose h5,
+.usx-prose h6 {
+  font-size: var(--usx-font-size-base);
+}
+
+.usx-prose h5,
+.usx-prose h6 {
+  color: var(--usx-color-on-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--usx-letter-spacing-wide);
+}
+
+.usx-prose > :first-child {
+  margin-block-start: 0;
+}
+
+/* ─── Body rhythm: 1em paragraph spacing, never <br> chains ──────── */
+.usx-prose p {
+  margin-block: 0 var(--usx-spacing-md);
+  text-wrap: pretty;
+}
+
+.usx-prose strong,
+.usx-prose b {
+  font-weight: var(--usx-font-weight-semibold);
+}
+
+.usx-prose em,
+.usx-prose i {
+  font-style: italic;
+}
+
+.usx-prose small {
+  font-size: var(--usx-font-size-sm);
+  color: var(--usx-color-on-surface-muted);
+}
+
+.usx-prose a {
+  color: var(--usx-color-primary);
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+}
+
+.usx-prose a:hover,
+.usx-prose a:focus-visible {
+  text-decoration: underline;
+}
+
+.usx-prose :focus-visible {
+  outline: var(--usx-border-width-thick) solid var(--usx-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--usx-radius-sm);
+}
+
+
+/* ─── Callouts: GitHub-style alerts on semantic status tokens ────── */
+.usx-callout {
+  margin-block: 0 var(--usx-spacing-lg);
+  padding: var(--usx-spacing-md) var(--usx-spacing-lg);
+  border-inline-start: calc(var(--usx-border-width-thick) * 2) solid
+    var(--usx-color-border);
+  border-radius: var(--usx-radius-sm);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface);
+  font-family: var(--usx-font-family-sans);
+  font-size: var(--usx-font-size-sm);
+  line-height: var(--usx-line-height-normal);
+}
+
+.usx-callout > :last-child {
+  margin-block-end: 0;
+}
+
+.usx-callout-header {
+  display: flex;
+  align-items: center;
+  gap: var(--usx-spacing-sm);
+  margin-block-end: var(--usx-spacing-xs);
+  font-weight: var(--usx-font-weight-semibold);
+  font-size: var(--usx-font-size-xs);
+  letter-spacing: var(--usx-letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.usx-callout-header .material-symbols-outlined {
+  font-size: var(--usx-icon-size-sm);
+}
+
+.usx-callout-note {
+  border-inline-start-color: var(--usx-color-info);
+  background: color-mix(in srgb, var(--usx-color-info) 8%, var(--usx-color-surface));
+}
+
+.usx-callout-note .usx-callout-header {
+  color: var(--usx-color-info);
+}
+
+.usx-callout-tip {
+  border-inline-start-color: var(--usx-color-success);
+  background: color-mix(in srgb, var(--usx-color-success) 8%, var(--usx-color-surface));
+}
+
+.usx-callout-tip .usx-callout-header {
+  color: var(--usx-color-success);
+}
+
+.usx-callout-important {
+  border-inline-start-color: var(--usx-color-accent);
+  background: color-mix(in srgb, var(--usx-color-accent) 8%, var(--usx-color-surface));
+}
+
+.usx-callout-important .usx-callout-header {
+  color: var(--usx-color-accent);
+}
+
+.usx-callout-warning {
+  border-inline-start-color: var(--usx-color-warning);
+  background: color-mix(in srgb, var(--usx-color-warning) 8%, var(--usx-color-surface));
+}
+
+.usx-callout-warning .usx-callout-header {
+  color: var(--usx-color-warning);
+}
+
+.usx-callout-caution {
+  border-inline-start-color: var(--usx-color-danger);
+  background: color-mix(in srgb, var(--usx-color-danger) 8%, var(--usx-color-surface));
+}
+
+.usx-callout-caution .usx-callout-header {
+  color: var(--usx-color-danger);
+}
+
+
+/* ─── Lists ─────────────────────────────────────────────────────── */
+.usx-prose ul,
+.usx-prose ol {
+  margin-block: 0 var(--usx-spacing-md);
+  padding-inline-start: var(--usx-spacing-lg);
+}
+
+.usx-prose li {
+  margin-block: var(--usx-spacing-xs);
+}
+
+.usx-prose li > ul,
+.usx-prose li > ol {
+  margin-block: var(--usx-spacing-xs) 0;
+}
+
+.usx-prose dt {
+  font-weight: var(--usx-font-weight-semibold);
+}
+
+.usx-prose dd {
+  margin-inline-start: var(--usx-spacing-lg);
+  margin-block-end: var(--usx-spacing-sm);
+}
+
+/* ─── Tables ────────────────────────────────────────────────────── */
+.usx-prose table {
+  inline-size: 100%;
+  margin-block: var(--usx-spacing-lg);
+  border-collapse: collapse;
+  font-family: var(--usx-font-family-sans);
+  font-size: var(--usx-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.usx-prose th,
+.usx-prose td {
+  padding: var(--usx-spacing-sm) var(--usx-spacing-md);
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.usx-prose th {
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface);
+  font-weight: var(--usx-font-weight-semibold);
+}
+
+.usx-prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--usx-color-on-surface) 2%, transparent);
+}
+
+/* ─── Code: 1.45 line height per PROSE-STANDARDS.md §1 ──────────── */
+.usx-prose code,
+.usx-prose kbd,
+.usx-prose samp {
+  font-family: var(--usx-font-family-code, var(--usx-font-family-mono));
+  font-size: var(--usx-font-size-sm);
+  padding: 0.1em 0.35em;
+  border-radius: var(--usx-radius-sm);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface);
+}
+
+.usx-prose pre {
+  margin-block: var(--usx-spacing-lg);
+  padding: var(--usx-spacing-md);
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  border-radius: var(--usx-radius-md);
+  background: var(--usx-color-surface-variant);
+  overflow-x: auto;
+  line-height: var(--usx-line-height-code);
+  tab-size: 2;
+}
+
+.usx-prose pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--usx-color-on-surface);
+  font-family: var(--usx-font-family-code, var(--usx-font-family-mono));
+  font-size: var(--usx-font-size-sm);
+  line-height: inherit;
+}
+
+.usx-prose kbd {
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  box-shadow: 0 var(--usx-border-width) 0 var(--usx-color-border);
+}
+
+/* ─── Rules, media and disclosure ───────────────────────────────── */
+.usx-prose hr {
+  margin-block: var(--usx-spacing-xl);
+  border: 0;
+  border-block-start: var(--usx-border-width) solid var(--usx-color-border-light);
+}
+
+.usx-prose img,
+.usx-prose svg,
+.usx-prose video,
+.usx-prose canvas {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.usx-prose figure {
+  margin-block: var(--usx-spacing-lg);
+}
+
+.usx-prose figcaption {
+  margin-block-start: var(--usx-spacing-xs);
+  color: var(--usx-color-on-surface-muted);
+  font-family: var(--usx-font-family-sans);
+  font-size: var(--usx-font-size-sm);
+}
+
+.usx-prose details {
+  margin-block: var(--usx-spacing-md);
+  padding: var(--usx-spacing-sm) var(--usx-spacing-md);
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  border-radius: var(--usx-radius-sm);
+}
+
+.usx-prose summary {
+  cursor: pointer;
+  font-weight: var(--usx-font-weight-medium);
+}
+
+.usx-prose mark {
+  padding: 0 0.15em;
+  background: color-mix(in srgb, var(--usx-color-warning) 24%, transparent);
+  color: var(--usx-color-on-surface);
+}
+
+
+/* ─── Frontmatter: metadata chrome, sans, never prose rhythm ─────── */
+.usx-frontmatter-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--usx-spacing-sm);
+  margin-block: 0 var(--usx-spacing-lg);
+  padding: var(--usx-spacing-sm) var(--usx-spacing-md);
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  border-radius: var(--usx-radius-md);
+  background: var(--usx-color-surface);
+  font-family: var(--usx-font-family-sans);
+  font-size: var(--usx-font-size-xs);
+}
+
+.usx-frontmatter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--usx-spacing-xs);
+  padding: var(--usx-spacing-1) var(--usx-spacing-sm);
+  border-radius: var(--usx-radius-full);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface-muted);
+}
+
+.usx-frontmatter-chip strong {
+  color: var(--usx-color-on-surface);
+  font-weight: var(--usx-font-weight-semibold);
+}
+
+/* ─── Offline citation protocol (PROSE-STANDARDS.md §3) ─────────── */
+.usx-prose .wiki-link {
+  color: var(--usx-color-primary);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.15em;
+}
+
+.usx-prose .wiki-citation {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--usx-spacing-xs);
+  padding: 0 var(--usx-spacing-sm);
+  border: var(--usx-border-width) solid var(--usx-color-border);
+  border-radius: var(--usx-radius-sm);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface-muted);
+  font-family: var(--usx-font-family-sans);
+  font-size: var(--usx-font-size-xs);
+  font-style: normal;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.usx-prose .wiki-citation[data-source="web"] {
+  border-color: var(--usx-color-border-dark);
+}
+
+.usx-prose .wiki-citation[data-source="vault"] {
+  border-color: var(--usx-color-primary);
+  color: var(--usx-color-primary);
+}
+
+.usx-prose .wiki-citation[data-source="shared"] {
+  border-color: var(--usx-color-success);
+  color: var(--usx-color-success);
+}
+

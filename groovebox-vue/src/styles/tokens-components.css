@@ -45,8 +45,11 @@
   --usx-icon-gap: var(--usx-spacing-sm);
 
   /* ===== CONTROLS ===== */
-  --usx-control-size-sm: 32px;
-  --usx-control-size-md: 44px;
+  --usx-control-size-sm: var(--usx-control-height-sm);
+  --usx-control-size-md: var(--usx-control-height);
+  --usx-btn-padding: var(--usx-btn-padding-secondary);
+  --usx-btn-min-height: var(--usx-btn-height);
+  --usx-btn-radius: var(--usx-control-radius);
 
   /* ===== GRID ===== */
   --usx-grid-gap: var(--usx-spacing-md);
@@ -73,6 +76,8 @@
   --usx-toast-max-width: calc(var(--usx-sidebar-width) + var(--usx-spacing-2xl) + var(--usx-spacing-xl) + var(--usx-spacing-lg));
   --usx-breakpoint-md: 768px;
   --usx-breakpoint-lg: 1024px;
+
+  --usx-z-index-toast: 500;
 
   /* ===== TRANSITIONS ===== */
   --usx-transition-fast: 0.1s ease;

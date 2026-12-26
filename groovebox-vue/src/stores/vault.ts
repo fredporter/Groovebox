@@ -5,7 +5,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import * as api from '../api/groovebox';
-import type { WorkspaceRoot, WorkspaceTreeItem } from '../types';
+import type { WorkspaceRoot, WorkspaceTreeItem, WorkspaceTreeResponse } from '../types';
 import { useSnackbarStore } from './snackbar';
 
 export const useVaultStore = defineStore('vault', () => {
@@ -19,7 +19,10 @@ export const useVaultStore = defineStore('vault', () => {
   async function loadRoots() {
     try {
       const data = await api.fetchWorkspaces();
-      roots.value = data.roots ?? [];
+      roots.value = (data.roots ?? []).map((root) => ({
+        ...root,
+        name: root.name || root.label || root.id,
+      }));
     } catch {
       // silent fail
     }
@@ -28,10 +31,21 @@ export const useVaultStore = defineStore('vault', () => {
   async function navigateTree(rootId: string, path: string = '') {
     loading.value = true;
     try {
-      const data = await api.fetchWorkspaceTree(rootId, path);
+      const data = await api.fetchWorkspaceTree(rootId, path) as WorkspaceTreeResponse & {
+        children?: Array<{ name: string; path: string; type?: string; is_dir?: boolean; size?: number | null }>;
+      };
       currentRootId.value = rootId;
       currentPath.value = path;
-      items.value = data.items ?? [];
+      if (Array.isArray(data.items)) {
+        items.value = data.items;
+      } else {
+        items.value = (data.children ?? []).map((child) => ({
+          name: child.name,
+          path: child.path,
+          is_dir: child.is_dir ?? child.type === 'directory',
+          size: child.size ?? undefined,
+        }));
+      }
     } catch {
       const snackbar = useSnackbarStore();
       snackbar.show('Failed to load directory', 'error');

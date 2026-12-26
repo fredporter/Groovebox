@@ -1,36 +1,40 @@
 <template>
-  <aside class="groovebox-filepicker" aria-label="Vault files">
+  <aside
+    class="groovebox-filepicker"
+    aria-label="Vault files"
+    data-usx-scroll-exception="navigation"
+  >
     <div class="groovebox-filepicker-header">
       <span class="groovebox-filepicker-title">Vault</span>
-      <button type="button" class="groovebox-filepicker-close" @click="refresh" aria-label="Refresh Vault">
-        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      <button type="button" class="usx-btn usx-btn--sm usx-icon-button" @click="refresh" aria-label="Refresh Vault">
+        <UIcon name="refresh" title="Refresh Vault" />
       </button>
-      <button class="groovebox-filepicker-close" @click="$emit('close')" aria-label="Close file picker">
-        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      <button type="button" class="usx-btn usx-btn--sm usx-icon-button" @click="$emit('close')" aria-label="Close file picker">
+        <UIcon name="close" title="Close file picker" />
       </button>
     </div>
 
-    <!-- Workspace Roots -->
     <div class="groovebox-filepicker-roots">
       <button
         v-for="root in vault.roots"
         :key="root.id"
-        class="groovebox-filepicker-root-btn"
+        type="button"
+        class="usx-btn usx-btn--sm groovebox-filepicker-root-btn"
         :aria-expanded="vault.currentRootId === root.id"
         @click="vault.currentRootId === root.id ? goUp() : vault.navigateTree(root.id)"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">{{ vault.currentRootId === root.id ? 'expand_more' : 'chevron_right' }}</span> <span>{{ root.name }}</span>
+        <UIcon :name="vault.currentRootId === root.id ? 'expand_more' : 'chevron_right'" />
+        <span>{{ root.name }}</span>
       </button>
       <div v-if="vault.roots.length === 0 && !vault.loading" class="groovebox-filepicker-empty">
         No workspace roots configured
       </div>
     </div>
 
-    <!-- Breadcrumb + Tree -->
     <template v-if="vault.currentRootId">
       <div class="groovebox-filepicker-breadcrumb">
-        <button class="groovebox-filepicker-breadcrumb-btn" @click="goUp" title="Back to roots">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <button type="button" class="usx-btn usx-btn--sm usx-icon-button" @click="goUp" title="Back to roots" aria-label="Back to roots">
+          <UIcon name="arrow_back" title="Back to roots" />
         </button>
         <span class="groovebox-filepicker-breadcrumb-label">{{ currentRootName }}</span>
         <span class="groovebox-filepicker-breadcrumb-sep">/</span>
@@ -38,29 +42,30 @@
       </div>
 
       <div class="groovebox-filepicker-tree">
-        <!-- Back button when in subdirectory -->
         <button
           v-if="vault.currentPath"
-          class="groovebox-filepicker-tree-item groovebox-filepicker-tree-back"
+          type="button"
+          class="usx-btn usx-btn--sm groovebox-filepicker-tree-item"
           @click="navigateUp"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span> <span>..</span>
+          <UIcon name="arrow_upward" /> <span>..</span>
         </button>
 
         <button
           v-for="item in vault.items"
           :key="item.path"
-          class="groovebox-filepicker-tree-item"
+          type="button"
+          class="usx-btn usx-btn--sm groovebox-filepicker-tree-item"
           @click="item.is_dir ? vault.navigateTree(vault.currentRootId!, item.path) : selectFile(vault.currentRootId!, item.path)"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">{{ item.is_dir ? 'folder' : 'description' }}</span>
+          <UIcon :name="item.is_dir ? 'folder' : 'description'" />
           <span class="groovebox-filepicker-item-name" :title="item.name">{{ item.name }}</span>
           <span v-if="item.size !== undefined" class="groovebox-filepicker-tree-size">
             {{ formatSize(item.size) }}
           </span>
         </button>
 
-        <div v-if="vault.loading" class="groovebox-filepicker-loading">Loading&#x2026;</div>
+        <div v-if="vault.loading" class="groovebox-filepicker-empty">Loading…</div>
         <div v-else-if="vault.items.length === 0" class="groovebox-filepicker-empty">
           Empty directory
         </div>
@@ -72,6 +77,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { useVaultStore } from '../../stores/vault';
+import UIcon from '../atoms/UIcon.vue';
 
 const emit = defineEmits<{
   close: [];

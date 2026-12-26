@@ -6,13 +6,21 @@
       :class="['groovebox-snack', `groovebox-snack--${item.type}`]"
     >
       <span class="groovebox-snack-message">{{ item.message }}</span>
-      <button class="groovebox-snack-dismiss" aria-label="Dismiss notification" @click="snackbar.dismiss(item.id)"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      <button
+        type="button"
+        class="usx-btn usx-btn--sm usx-icon-button"
+        aria-label="Dismiss notification"
+        @click="snackbar.dismiss(item.id)"
+      >
+        <UIcon name="close" title="Dismiss notification" />
+      </button>
     </div>
   </TransitionGroup>
 </template>
 
 <script setup lang="ts">
 import { useSnackbarStore } from '../../stores/snackbar';
+import UIcon from '../atoms/UIcon.vue';
 
 const snackbar = useSnackbarStore();
 </script>

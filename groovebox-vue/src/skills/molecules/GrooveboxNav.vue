@@ -1,45 +1,70 @@
 <template>
-  <header class="groovebox-nav" aria-label="Main">
+  <header class="groovebox-nav usx-topbar" aria-label="Main">
     <div class="groovebox-nav-top">
       <div class="groovebox-nav-brand">
-        <button
-          class="groovebox-nav-home"
-          @click="$emit('goHome')"
-          title="Back to UI Hub"
-          aria-label="Back to UI Hub"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">home</span>
-        </button>
         <span class="groovebox-nav-title">Groovebox</span>
       </div>
       <nav class="groovebox-nav-links" aria-label="Pages">
         <button
           v-for="item in navItems"
           :key="item.id"
-          :class="['groovebox-nav-link', { 'is-active': currentPage === item.id }]"
+          type="button"
+          class="usx-btn usx-btn--sm"
+          role="tab"
+          :aria-selected="currentPage === item.id"
+          :class="{ 'is-active': currentPage === item.id }"
           @click="$emit('navigate', item.id)"
           :title="item.id === 'songscribe' && !songscribeRunning ? 'Songscribe is offline' : item.label"
         >
-          <span class="groovebox-nav-link-label">{{ item.label }}</span>
+          <span>{{ item.label }}</span>
           <span
             v-if="item.id === 'songscribe'"
-            :class="['groovebox-nav-dot', songscribeRunning ? 'dot-online' : 'dot-offline']"
-          />
+            class="groovebox-nav-status"
+          >
+            <span
+              :class="['groovebox-nav-dot', songscribeRunning ? 'dot-online' : 'dot-offline']"
+              aria-hidden="true"
+            />
+            <span class="usx-visually-hidden">{{ songscribeRunning ? 'Running' : 'Offline' }}</span>
+          </span>
         </button>
       </nav>
       <button
-        :class="['groovebox-nav-link', { 'is-active': filePickerOpen }]"
+        type="button"
+        class="usx-btn usx-btn--sm usx-icon-button"
+        :class="{ 'is-active': filePickerOpen }"
         @click="$emit('toggleFilePicker')"
-        title="Toggle file picker sidebar"
+        title="Toggle file picker"
         aria-label="Toggle file picker"
+        :aria-pressed="filePickerOpen"
       >
-        <span class="groovebox-nav-link-label"><span class="material-symbols-outlined" aria-hidden="true">folder_open</span></span>
+        <UIcon name="folder_open" title="Toggle file picker" />
       </button>
+      <label class="groovebox-theme">
+        <span class="usx-visually-hidden">Colour scheme</span>
+        <span class="usx-picker">
+          <select
+            :value="theme.mode"
+            aria-label="Colour scheme"
+            @change="onThemeChange"
+          >
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+          <span class="usx-picker__chevron-box" aria-hidden="true">
+            <UIcon name="expand_more" />
+          </span>
+        </span>
+      </label>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
+import UIcon from '../atoms/UIcon.vue';
+import { useThemeStore, type ThemeMode } from '../../stores/theme';
+
 defineProps<{
   currentPage: string;
   songscribeRunning: boolean;
@@ -49,8 +74,9 @@ defineProps<{
 defineEmits<{
   navigate: [page: string];
   toggleFilePicker: [];
-  goHome: [];
 }>();
+
+const theme = useThemeStore();
 
 const navItems = [
   { id: 'composer', label: 'Compose' },
@@ -59,4 +85,9 @@ const navItems = [
   { id: 'songscribe', label: 'Songscribe' },
   { id: 'overview', label: 'Status' },
 ];
+
+function onThemeChange(event: Event) {
+  const value = (event.target as HTMLSelectElement).value as ThemeMode;
+  theme.setMode(value);
+}
 </script>

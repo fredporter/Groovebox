@@ -4,13 +4,15 @@
  */
 import { api } from './client';
 import type {
-  BootstrapStatus,
+  BootstrapStatusPayload,
   WorkspaceRoot,
   WorkspaceTreeResponse,
   PatternDocument,
   CompiledPattern,
   PlaybackPreview,
   LibraryEntry,
+  PatternLibraryPayload,
+  PatternDetailPayload,
   SongscribeStatus,
   SongscribeDockerInfo,
   RuntimeStatus,
@@ -23,7 +25,7 @@ export function fetchHealth(): Promise<{ status: string; service: string; versio
   return api.get('/health');
 }
 
-export function fetchBootstrapStatus(): Promise<BootstrapStatus> {
+export function fetchBootstrapStatus(): Promise<BootstrapStatusPayload> {
   return api.get('/bootstrap/status');
 }
 
@@ -100,14 +102,11 @@ export function writeWorkspaceFile(rootId: string, path: string, content: string
 
 // ── Patterns ────────────────────────────────────────────────────
 
-export function fetchPatterns(): Promise<{ library: LibraryEntry[] }> {
+export function fetchPatterns(): Promise<{ library: LibraryEntry[] | PatternLibraryPayload }> {
   return api.get('/patterns');
 }
 
-export function fetchPattern(patternId: string): Promise<PatternDocument & {
-  compiled: CompiledPattern;
-  playback: PlaybackPreview;
-}> {
+export function fetchPattern(patternId: string): Promise<PatternDetailPayload> {
   return api.get(`/patterns/${patternId}`);
 }
 
