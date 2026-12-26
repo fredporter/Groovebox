@@ -1,5 +1,5 @@
 <template>
-  <div class="usx-page usx-page--2col">
+  <div class="usx-page usx-page--6col">
     <div class="groovebox-card groovebox-card--hero usx-page__span-full">
       <p class="groovebox-eyebrow">Songscribe</p>
       <h2 class="groovebox-page-title">Audio Transcription</h2>
@@ -9,7 +9,7 @@
       </p>
     </div>
 
-    <div class="groovebox-card">
+    <div class="groovebox-card usx-page__span-3">
       <h3 class="groovebox-page-title mb-2">Service Status</h3>
       <div class="groovebox-nav-status mb-2">
         <span class="groovebox-nav-dot" :class="songscribe.status?.running ? 'dot-online' : 'dot-offline'" aria-hidden="true" />
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <div class="groovebox-card" v-if="songscribe.dockerInfo">
+    <div class="groovebox-card usx-page__span-3" v-if="songscribe.dockerInfo">
       <h3 class="groovebox-page-title mb-2">Docker Control</h3>
       <p class="groovebox-lede mb-2">
         Docker compose available: {{ songscribe.dockerInfo.compose_exists ? 'Yes' : 'No' }}

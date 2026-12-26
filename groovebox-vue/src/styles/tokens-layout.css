@@ -70,6 +70,7 @@
   --usx-page-3col-max-width: var(--usx-page-max-width);
   --usx-page-4col-max-width: var(--usx-page-max-width);
   --usx-page-6col-max-width: var(--usx-page-wide-max-width);
+  /* 6 × 280 + 5 × 24 + 2 × 24 = 1848px when those token values hold. */
 
   /* Shell aliases (plan §8 naming) — same tokens, one home. */
   --usx-shell-1col-min: var(--usx-page-1col-min-width);

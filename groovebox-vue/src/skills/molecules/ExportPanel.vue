@@ -1,5 +1,5 @@
 <template>
-  <div class="usx-page usx-page--1col">
+  <div class="usx-page usx-page--6col">
     <div class="groovebox-card usx-page__span-full">
       <h3 class="groovebox-page-title">Export</h3>
       <p class="groovebox-lede mb-2" v-if="!groovebox.compiled">

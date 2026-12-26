@@ -1,12 +1,12 @@
 <template>
-  <div class="usx-page usx-page--2col">
+  <div class="usx-page usx-page--6col">
     <div class="groovebox-card groovebox-card--hero usx-page__span-full">
       <p class="groovebox-eyebrow">Status</p>
       <h2 class="groovebox-page-title">System Overview</h2>
       <p class="usx-prose">Groovebox bootstrap status, Songscribe bridge, and runtime health.</p>
     </div>
 
-    <div class="groovebox-card">
+    <div class="groovebox-card usx-page__span-3">
       <h3 class="groovebox-page-title mb-2">Bootstrap</h3>
       <div v-if="!groovebox.bootstrapStatus" class="groovebox-lede">Loading...</div>
       <div v-else class="groovebox-lede">

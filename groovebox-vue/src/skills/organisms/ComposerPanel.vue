@@ -1,5 +1,5 @@
 <template>
-  <div class="usx-page usx-page--1col" data-usx-scroll-exception="editor">
+  <div class="usx-page usx-page--6col" data-usx-scroll-exception="editor">
     <div class="groovebox-card groovebox-card--hero usx-page__span-full">
       <p class="groovebox-eyebrow">Composer</p>
       <h2 class="groovebox-page-title">Pattern Editor</h2>

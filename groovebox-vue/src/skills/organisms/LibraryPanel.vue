@@ -32,7 +32,7 @@
       <div v-if="loading" class="groovebox-lede usx-page__span-full">Loading...</div>
     </div>
 
-    <div v-if="selected" class="usx-page usx-page--1col">
+    <div v-if="selected" class="usx-page usx-page--6col">
       <div class="groovebox-card usx-page__span-full">
         <div class="groovebox-row mb-2">
           <h3 class="groovebox-page-title">{{ selected.name }}</h3>

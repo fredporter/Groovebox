@@ -1,6 +1,6 @@
 <template>
   <div class="groovebox-library-reader" :class="{ 'groovebox-library-reader--open': Boolean(vault.selectedFile) }">
-    <div class="usx-page usx-page--2col">
+    <div class="usx-page usx-page--6col">
       <div class="groovebox-card groovebox-card--hero usx-page__span-full">
         <p class="groovebox-eyebrow">Vault</p>
         <h2 class="groovebox-page-title">File Browser</h2>
@@ -61,7 +61,7 @@
       </div>
     </div>
 
-    <div v-if="vault.selectedFile" class="usx-page usx-page--1col">
+    <div v-if="vault.selectedFile" class="usx-page usx-page--6col">
       <div class="groovebox-card usx-page__span-full">
         <div class="groovebox-row mb-2">
           <h3 class="groovebox-page-title">File: {{ vault.selectedFile.path }}</h3>

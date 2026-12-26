@@ -20,15 +20,20 @@
   overflow: hidden;
 }
 
-.groovebox-nav {
+.groovebox-nav,
+.groovebox-nav.usx-topbar {
   display: flex;
   align-items: center;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
   min-height: var(--usx-topbar-height);
   padding: 0 var(--usx-page-padding-inline);
   background: var(--usx-color-surface);
   border-bottom: var(--usx-border-width) solid var(--usx-color-border);
   gap: var(--usx-spacing-md);
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .groovebox-nav-top {
@@ -90,9 +95,21 @@
 
 .groovebox-pages,
 .surface__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   flex: 1;
   overflow-y: auto;
   min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+
+.groovebox-pages > .usx-page,
+.groovebox-pages > .groovebox-library-reader {
+  width: 100%;
+  align-self: center;
 }
 
 .groovebox-card,
@@ -316,6 +333,7 @@
 
 .groovebox-playback-bar {
   display: flex;
+  width: 100%;
   align-items: center;
   gap: var(--usx-spacing-md);
   padding: var(--usx-spacing-sm) var(--usx-page-padding-inline);
@@ -421,11 +439,81 @@
 .groovebox-library-reader {
   display: grid;
   gap: var(--usx-page-gap);
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  align-content: start;
+  justify-items: stretch;
 }
 
-@media (min-aspect-ratio: 4 / 3) {
+/* Wider than 4:3: six columns inside the 1848px frame, centre-top. */
+@media (aspect-ratio > 4 / 3) {
+  .groovebox-surface .usx-page,
+  .groovebox-surface .usx-page--1col,
+  .groovebox-surface .usx-page--2col,
+  .groovebox-surface .usx-page--3col,
+  .groovebox-surface .usx-page--4col,
+  .groovebox-surface .usx-page--6col {
+    --usx-page-cols: 6;
+    max-width: var(--usx-page-wide-max-width);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-inline: auto;
+  }
+
+  .groovebox-library-reader {
+    max-width: var(--usx-page-wide-max-width);
+  }
+
   .groovebox-library-reader--open {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .groovebox-library-reader--open > .usx-page {
+    --usx-page-cols: 3;
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* At 4:3 the page collapses to 1–3 columns and the frame fits the viewport. */
+@media (aspect-ratio <= 4 / 3) {
+  .groovebox-surface .usx-page,
+  .groovebox-surface .usx-page--1col,
+  .groovebox-surface .usx-page--2col,
+  .groovebox-surface .usx-page--3col,
+  .groovebox-surface .usx-page--4col,
+  .groovebox-surface .usx-page--6col {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .groovebox-surface .usx-page--6col,
+  .groovebox-surface .usx-page--4col {
+    --usx-page-cols: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (aspect-ratio <= 4 / 3) and (max-width: 936px) {
+  .groovebox-surface .usx-page--6col,
+  .groovebox-surface .usx-page--4col,
+  .groovebox-surface .usx-page--3col {
+    --usx-page-cols: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .groovebox-surface .usx-page__span-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 632px) {
+  .groovebox-surface .usx-page--6col,
+  .groovebox-surface .usx-page--4col,
+  .groovebox-surface .usx-page--3col,
+  .groovebox-surface .usx-page--2col {
+    --usx-page-cols: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

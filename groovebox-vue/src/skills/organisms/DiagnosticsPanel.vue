@@ -1,5 +1,5 @@
 <template>
-  <div class="groovebox-card">
+  <div class="groovebox-card usx-page__span-3">
     <h3 class="groovebox-page-title mb-2">Diagnostics</h3>
     <p class="usx-prose mb-2">Recent spool events and runtime health.</p>
 
