@@ -19,11 +19,8 @@ via `PYTHONPATH` — no per-repo venvs or alias symlinks.
   checkout. Do not create a per-repo venv on a family host.
 - A modern **browser** (Chrome, Firefox, Safari, Edge).
 
-> Known gap (2026-12-24): the dell-mint canonical venv does not yet
-> carry `fastapi`/`uvicorn`, so the command below fails there with
-> `ModuleNotFoundError` until those are added to the canonical venv
-> (`uv add` in `MarkSmith/backend`). System Python on dell-mint does
-> have them, but that is not the family route. The old
+> Canonical venv carries `fastapi`/`uvicorn` (added 2026-12-24 via
+> `uv add` in `MarkSmith/backend`, verified Dell/iMac/MacBook). The old
 > `scripts/run-groovebox-ui.sh` launcher no longer exists in this
 > repo; the uvicorn command below replaces it.
 
