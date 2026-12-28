@@ -119,3 +119,18 @@ QUICKSTART for the current dependency gap on dell-mint):
 ```bash
 PYTHONPATH=. ~/Code/MarkSmith/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8766
 ```
+
+## Vision (2026-12-28)
+
+Groovebox is a product: the pattern groovebox, kept and developed as its own thing, standalone without MarkSmith.
+
+Part of the Swiss-army library: Skills, Snacks and markdown (memory) that
+users arrange their way; break-off modules that just work standalone,
+including cut-down installs on older machines; offline-first with the
+user and home network at the centre; Sonic Screwdriver for Terminal
+ops, CmMint for Desktop, Macs first-class; Depot-pinned third-party
+software so outsourced pieces are no maintenance; rid proprietary where
+a lean open replacement does the job. Canonical statement:
+`~/Code/MarkSmith/docs/VISION.md` (github.com/fredporter/MarkSmith,
+`docs/VISION.md`). Developer notes live in `docs/developer-notes/`,
+separated from general docs and specs — see the docs index.

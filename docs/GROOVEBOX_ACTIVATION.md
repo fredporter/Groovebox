@@ -41,7 +41,7 @@ pattern records, and validates the seeded Songscribe bridge lane.
   [sound-library.md](sound-library.md)).
 - **Validation:** `bash scripts/run-groovebox-checks.sh` before merge or release.
 
-Full operator checklist: [product-checklist.md](product-checklist.md).
+Full operator checklist: [product-checklist.md](developer-notes/product-checklist.md).
 
 ## GitHub Actions
 

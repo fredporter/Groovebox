@@ -109,5 +109,5 @@ Groovebox / `~/Code/` sibling layout).
 
 - [GROOVEBOX_SONIC_SOUND_CATALOG.md](GROOVEBOX_SONIC_SOUND_CATALOG.md) — Sonic device DB crosswalk
 - [DISTRIBUTION.md](DISTRIBUTION.md) — packaging next to Sonic / USB
-- [product-checklist.md](product-checklist.md)
+- [product-checklist.md](developer-notes/product-checklist.md)
 - [songscribe-contract.md](songscribe-contract.md)

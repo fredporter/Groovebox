@@ -107,5 +107,5 @@ Docker compatibility sections can be removed when all are true:
 ## Related
 
 - [songscribe-contract.md](songscribe-contract.md)
-- [product-checklist.md](product-checklist.md)
+- [product-checklist.md](developer-notes/product-checklist.md)
 - [songscribe-docker-replacement-plan.md](songscribe-docker-replacement-plan.md)
