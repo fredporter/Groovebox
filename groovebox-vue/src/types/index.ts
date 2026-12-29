@@ -159,7 +159,7 @@ export interface ExportResult {
   data?: unknown;
 }
 
-// ── Snackbar (uCore-aligned) ───────────────────────────────────────
+// ── SnackMachine (uCore-aligned) ───────────────────────────────────────
 
 export interface SnackbarItem {
   id: string;

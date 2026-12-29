@@ -79,12 +79,12 @@ feed_adapter=None)` writes via spool and mirrors to feed only when
 supplied, returning the spool event. Diagnostics surface:
 `GET /api/diagnostics/events` → `read_spool_events(limit)`.
 
-## Snackbar envelope (cross-reference only)
+## SnackMachine envelope (cross-reference only)
 
 `udos-groovebox-snackbar/v0` (`app/event_envelope.py`) rides
 runtime/docker/file-export responses additively; its `level` uses
 spool vocabulary (`debug|info|warn|error`) and `type` the frontend
-vocabulary — see the catalog's Snackbar Envelopes section. Owned by
+vocabulary — see the catalog's SnackMachine Envelopes section. Owned by
 Phase 2 [03bf8]; frozen here only as a cross-reference, and there is
 still no `POST /api/snacks` persistence.
 

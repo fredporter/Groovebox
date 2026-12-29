@@ -16,7 +16,7 @@
   --groovebox-spacing: var(--usx-spacing-lg);
   --groovebox-spacing-sm: var(--usx-spacing-sm);
   --groovebox-spacing-lg: var(--usx-spacing-xl);
-  /* Snackbar tokens (mirror packages/design-tokens/groovebox-tokens.css) */
+  /* SnackMachine tokens (mirror packages/design-tokens/groovebox-tokens.css) */
   --groovebox-snack-max-width: 400px;
   --groovebox-snack-offset: var(--usx-spacing-lg);
   --groovebox-snack-z: 9999;
@@ -510,7 +510,7 @@
   font-family: 'SF Mono', monospace;
 }
 
-/* ─── Snackbar Host ──────────────────────────────────────────── */
+/* ─── SnackMachine Host ──────────────────────────────────────────── */
 .groovebox-snackbar-host {
   position: fixed;
   bottom: var(--groovebox-snack-offset);

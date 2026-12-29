@@ -46,7 +46,7 @@
     <!-- Playback Bar (always visible when playback exists) -->
     <PlaybackBar v-if="playback.preview" />
 
-    <!-- Snackbar Host -->
+    <!-- SnackMachine Host -->
     <SnackbarHost />
   </div>
 </template>

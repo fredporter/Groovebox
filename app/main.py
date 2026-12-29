@@ -169,7 +169,7 @@ def songscribe_runtime_info() -> dict[str, object]:
 
 
 def _runtime_snackbar(result: dict[str, object], action: str, mode: str) -> dict[str, object]:
-    """Snackbar envelope for a runtime start/stop result (ok-driven type)."""
+    """SnackMachine envelope for a runtime start/stop result (ok-driven type)."""
     ok = result.get("ok")
     mode_label = str(result.get("runtime_mode") or mode)
     if ok:
@@ -331,7 +331,7 @@ def spec_compile(payload: MarkdownPayload) -> dict[str, object]:
 
 
 def _export_file_snackbar(format_name: str, pattern_id: str, saved: dict[str, object]) -> dict[str, object]:
-    """Snackbar envelope for a completed file export."""
+    """SnackMachine envelope for a completed file export."""
     return build_snackbar_envelope(
         f"{format_name.upper()} export complete: {saved.get('path')}",
         source=f"skill:groovebox_export_{format_name}",

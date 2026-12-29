@@ -100,7 +100,7 @@ async function selectFile(rootId: string, path: string) {
     const content = await vault.loadFile(rootId, path);
     emit('selectFile', rootId, path, content);
   } catch {
-    // The vault store reports the failed read through Snackbar.
+    // The vault store reports the failed read through SnackMachine.
   }
 }
 

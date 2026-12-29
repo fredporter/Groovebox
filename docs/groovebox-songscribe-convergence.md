@@ -88,7 +88,7 @@ parallel service stack.
 - **Frozen contracts (Phase 1):** spool/feed event shapes are frozen in
   [`groovebox-service-contracts.md`](groovebox-service-contracts.md)
   (local-only feed v0, no transport).
-- **Snackbar envelopes:** runtime/docker and file-export responses carry an
+- **SnackMachine envelopes:** runtime/docker and file-export responses carry an
   additive `snackbar` envelope (`app/event_envelope.py`) so the Vue surface
   can render server-correlated notifications alongside spool events.
 
