@@ -59,6 +59,10 @@ def _load_interchange_json(name: str) -> dict[str, object]:
 
 app = FastAPI(title="Groovebox", version=APP_VERSION)
 app.mount("/static", StaticFiles(directory=STATIC_ROOT), name="static")
+# Vite emits /assets/* from the hosted index. Serve that folder so the
+# FastAPI page can load the built UI.
+if (STATIC_ROOT / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=STATIC_ROOT / "assets"), name="assets")
 
 
 class MarkdownPayload(BaseModel):

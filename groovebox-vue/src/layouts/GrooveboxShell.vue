@@ -1,12 +1,11 @@
 <template>
-  <div class="groovebox-surface">
+  <div class="usx-surface groovebox-surface">
     <GrooveboxNav
       :current-page="groovebox.currentPage"
       :songscribe-running="groovebox.songscribeRunning"
       :file-picker-open="groovebox.filePickerOpen"
       @navigate="handleNavigate"
       @toggle-file-picker="groovebox.toggleFilePicker()"
-      @go-home="goHome"
     />
 
     <div class="groovebox-body">
@@ -16,34 +15,28 @@
         @select-file="handleSelectFile"
       />
 
-      <div class="groovebox-pages">
-        <!-- Overview Page -->
+      <main class="surface__content groovebox-pages">
         <OverviewPanel
           v-if="groovebox.currentPage === 'overview'"
           @navigate="handleNavigate"
         />
 
-        <!-- Composer Page -->
         <template v-if="groovebox.currentPage === 'composer'">
           <ComposerPanel />
           <ExportPanel />
         </template>
 
-        <!-- Vault Page -->
         <VaultPanel v-if="groovebox.currentPage === 'vault'" />
 
-        <!-- Library Page -->
         <LibraryPanel
           v-if="groovebox.currentPage === 'library'"
-          @load-pattern="handleLoadPattern"
+          @edit-pattern="handleEditPattern"
         />
 
-        <!-- Songscribe Page -->
         <SongscribePanel v-if="groovebox.currentPage === 'songscribe'" />
-      </div>
+      </main>
     </div>
 
-    <!-- Playback Bar (always visible when playback exists) -->
     <PlaybackBar v-if="playback.preview" />
 
     <!-- SnackMachine Host -->
@@ -54,10 +47,11 @@
 <script setup lang="ts">
 /**
  * @component GrooveboxShell
- * @description Root layout — nav + filepicker sidebar + page panels + playback + snackbar.
- * Replaces GrooveboxSurface.tsx + GrooveboxNav.tsx from React.
+ * @description Hosted Groovebox surface: tabs, collapsible vault rail,
+ * catalogue → document → edit, playback, snackbar.
  */
-import { onMounted } from 'vue';
+import { onMounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import GrooveboxNav from '../skills/molecules/GrooveboxNav.vue';
 import FilePickerSidebar from '../skills/molecules/FilePickerSidebar.vue';
 import ComposerPanel from '../skills/organisms/ComposerPanel.vue';
@@ -70,36 +64,41 @@ import PlaybackBar from '../skills/molecules/PlaybackBar.vue';
 import SnackbarHost from '../skills/molecules/SnackbarHost.vue';
 import { useGrooveboxStore } from '../stores/groovebox';
 import { usePlaybackStore } from '../stores/playback';
+import { useVaultStore } from '../stores/vault';
 import type { GrooveboxPage } from '../stores/groovebox';
 
 const groovebox = useGrooveboxStore();
 const playback = usePlaybackStore();
+const vault = useVaultStore();
+const route = useRoute();
+const router = useRouter();
 
 onMounted(() => {
   groovebox.loadBootstrap();
   groovebox.loadLibrary();
 });
 
+watch(
+  () => route.name,
+  (name) => {
+    if (typeof name === 'string') {
+      groovebox.navigate(name as GrooveboxPage);
+    }
+  },
+  { immediate: true },
+);
+
 function handleNavigate(page: string) {
-  if (page === 'home') {
-    goHome();
-  } else {
-    groovebox.navigate(page as GrooveboxPage);
-  }
+  router.push({ name: page });
 }
 
-function handleSelectFile(rootId: string, _path: string, content: string) {
-  groovebox.setMarkdown(content);
-  groovebox.toggleFilePicker();
-  groovebox.navigate('composer');
+function handleSelectFile(rootId: string, path: string, content: string) {
+  vault.selectedFile = { rootId, path, content };
+  router.push({ name: 'vault' });
 }
 
-function handleLoadPattern(id: string) {
-  groovebox.loadPattern(id);
-  groovebox.navigate('composer');
-}
-
-function goHome() {
-  window.location.href = 'http://localhost:5173';
+async function handleEditPattern(id: string) {
+  await groovebox.loadPattern(id);
+  router.push({ name: 'composer' });
 }
 </script>

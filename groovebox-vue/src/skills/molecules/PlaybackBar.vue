@@ -1,29 +1,37 @@
 <template>
   <div class="groovebox-playback-bar">
-    <button class="groovebox-btn groovebox-btn--sm" :aria-label="playback.playing ? 'Stop' : 'Play'" @click="playback.playing ? playback.stop() : playback.play()">
-      <span class="material-symbols-outlined" aria-hidden="true">{{ playback.playing ? 'stop' : 'play_arrow' }}</span>
+    <button
+      type="button"
+      class="usx-btn usx-icon-button"
+      :aria-label="playback.playing ? 'Stop' : 'Play'"
+      @click="playback.playing ? playback.stop() : playback.play()"
+    >
+      <UIcon :name="playback.playing ? 'stop' : 'play_arrow'" :title="playback.playing ? 'Stop' : 'Play'" />
     </button>
 
     <button
-      :class="['groovebox-btn', 'groovebox-btn--sm', { 'is-active': playback.loop }]"
-      aria-label="Loop" :aria-pressed="playback.loop"
+      type="button"
+      class="usx-btn usx-icon-button"
+      :class="{ 'is-active': playback.loop }"
+      aria-label="Loop"
+      :aria-pressed="playback.loop"
       @click="playback.toggleLoop()"
     >
-      <span class="material-symbols-outlined" aria-hidden="true">repeat</span>
+      <UIcon name="repeat" title="Loop" />
     </button>
 
-    <div class="groovebox-playback-tempo">
-      Tempo:
+    <label class="groovebox-playback-tempo">
+      Tempo
       <input
+        class="groovebox-tempo-input"
         type="number"
         :value="playback.tempo"
         @change="onTempoChange"
         min="20"
         max="300"
-        style="width: 60px; padding: 2px 6px;"
       />
       BPM
-    </div>
+    </label>
 
     <div class="groovebox-playback-position">
       {{ playback.position }}
@@ -33,6 +41,7 @@
 
 <script setup lang="ts">
 import { usePlaybackStore } from '../../stores/playback';
+import UIcon from '../atoms/UIcon.vue';
 
 const playback = usePlaybackStore();
 

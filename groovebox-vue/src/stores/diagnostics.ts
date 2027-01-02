@@ -30,7 +30,13 @@ export const useDiagnosticsStore = defineStore('diagnostics', () => {
     try {
       const res = await fetch('/api/songscribe/runtime');
       if (res.ok) {
-        runtimeHealth.value = await res.json();
+        const data = await res.json();
+        runtimeHealth.value = {
+          mode: String(data.mode ?? data.preferred_mode ?? data.runtime_mode ?? 'unknown'),
+          running: Boolean(data.running ?? data.local_pid_running ?? data.port_3000_open),
+          pid: data.pid ?? data.local_pid ?? undefined,
+          port: data.port,
+        };
       }
     } catch {
       // silent fail

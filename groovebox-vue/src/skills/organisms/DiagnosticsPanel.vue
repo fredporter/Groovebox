@@ -1,9 +1,8 @@
 <template>
-  <div class="groovebox-card">
+  <div class="groovebox-card usx-page__span-3">
     <h3 class="groovebox-page-title mb-2">Diagnostics</h3>
-    <p class="groovebox-lede mb-2">Recent spool events and runtime health.</p>
+    <p class="usx-prose mb-2">Recent spool events and runtime health.</p>
 
-    <!-- Runtime Health -->
     <div v-if="diag.runtimeHealth" class="mb-3">
       <strong>Runtime:</strong>
       {{ diag.runtimeHealth.running ? 'Running' : 'Stopped' }}
@@ -12,11 +11,14 @@
     </div>
 
     <div class="drop-panel-actions mb-3">
-      <button class="groovebox-btn groovebox-btn--sm" @click="refreshAll">Refresh</button>
+      <button type="button" class="usx-btn usx-btn--sm" @click="refreshAll">Refresh</button>
     </div>
 
-    <!-- Event Stream -->
-    <div v-if="diag.events.length > 0" class="groovebox-diagnostics-events">
+    <div
+      v-if="diag.events.length > 0"
+      class="groovebox-diagnostics-events"
+      data-usx-scroll-exception="table"
+    >
       <div
         v-for="(ev, i) in diag.events"
         :key="i"

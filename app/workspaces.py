@@ -41,6 +41,14 @@ def load_workspace_config() -> list[dict[str, str]]:
         path = root["path"]
         if path.startswith("${family_root}/"):
             path = str(_family_root() / path.removeprefix("${family_root}/"))
+        # Standalone checkouts are not always nested under a family root.
+        # Keep the Groovebox sessions vault reachable from this repo.
+        if root.get("id") == "groovebox" and not Path(path).exists():
+            local_sessions = _repo_root() / "sessions"
+            local_sessions.mkdir(parents=True, exist_ok=True)
+            path = str(local_sessions)
+        if not Path(path).exists():
+            continue
         resolved.append({**root, "path": path})
     return resolved
 

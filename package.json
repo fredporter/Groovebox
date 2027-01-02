@@ -2,7 +2,7 @@
   "name": "groovebox",
   "private": true,
   "version": "0.1.0-dev",
-  "description": "Groovebox — Vue 3 + PicoCSS + USX tokens + uCore snackbar/MCP alignment",
+  "description": "Groovebox — Vue 3 + USX tokens + uCore snackbar/MCP alignment",
   "type": "module",
   "workspaces": [
     "groovebox-vue",

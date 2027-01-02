@@ -153,6 +153,104 @@ main.usx-main--wide,
   width: 100%;
 }
 
+/* PAGE FRAME — column structure, not content size.
+   Live 1–4 shells from USX-LAYOUT. Wide 6-col from USX-PROSE-SURFACE.
+   At 4:3 the wide page collapses to one page with 1 to 3 columns. */
+.usx-page {
+  --usx-page-cols: 1;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(
+        100%,
+        max(
+          var(--usx-layout-col-min),
+          calc(
+            (100% - (var(--usx-page-cols) - 1) * var(--usx-page-gap)) /
+              var(--usx-page-cols) - var(--usx-border-overlap)
+          )
+        )
+      ),
+      1fr
+    )
+  );
+  gap: var(--usx-page-gap);
+  align-content: start;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--usx-page-max-width);
+  margin-inline: auto;
+  padding: var(--usx-page-padding-block) var(--usx-page-padding-inline);
+  box-sizing: border-box;
+}
+
+.usx-page--1col {
+  --usx-page-cols: 1;
+  max-width: var(--usx-page-1col-max-width);
+}
+.usx-page--2col {
+  --usx-page-cols: 2;
+  max-width: var(--usx-page-2col-max-width);
+}
+.usx-page--3col {
+  --usx-page-cols: 3;
+  max-width: var(--usx-page-3col-max-width);
+}
+.usx-page--4col {
+  --usx-page-cols: 4;
+  max-width: var(--usx-page-4col-max-width);
+}
+.usx-page--6col {
+  --usx-page-cols: 6;
+  max-width: var(--usx-page-6col-max-width);
+}
+
+.usx-page > * {
+  min-width: 0;
+  min-inline-size: min(100%, var(--usx-page-card-min-width));
+}
+.usx-page__span-full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 632px) {
+  .usx-page__span-2 { grid-column: span 2; }
+  .usx-page__span-3 { grid-column: span 3; }
+  .usx-page__span-4 { grid-column: span 4; }
+}
+
+/* 4:3 orientation: one page, 1 to 3 columns by width. */
+@media (max-aspect-ratio: 4 / 3) {
+  .usx-page--6col,
+  .usx-page--4col {
+    --usx-page-cols: 3;
+    max-width: var(--usx-page-max-width);
+  }
+}
+
+@media (max-aspect-ratio: 4 / 3) and (max-width: 936px) {
+  .usx-page--6col,
+  .usx-page--4col,
+  .usx-page--3col {
+    --usx-page-cols: 2;
+  }
+}
+
+@media (max-width: 632px) {
+  .usx-page--6col,
+  .usx-page--4col,
+  .usx-page--3col,
+  .usx-page--2col {
+    --usx-page-cols: 1;
+  }
+}
+
+.surface__content:has(> .usx-page) {
+  padding: 0;
+}
+
 /* ─────────────────────────────────────────────────────────────────────
    SURFACE PLATE PATTERNS
    ───────────────────────────────────────────────────────────────────── */
@@ -463,10 +561,16 @@ section {
 
 button,
 [role="button"],
+.usx-btn,
 .usx-button,
 .button {
-  padding: var(--usx-btn-padding);
-  border-radius: var(--usx-radius-md);
+  margin: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+  min-block-size: var(--usx-btn-height);
+  padding: var(--usx-btn-padding-secondary);
+  border-radius: var(--usx-control-radius);
+  line-height: var(--usx-line-height-tight);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -482,11 +586,12 @@ button,
 
 button:hover,
 [role="button"]:hover,
+.usx-btn:hover,
 .usx-button:hover,
 .button:hover {
   border-color: var(--usx-color-primary);
-  background: var(--usx-color-primary-disabled);
-  color: var(--usx-color-primary);
+  background: var(--usx-color-surface-hover);
+  color: var(--usx-color-on-surface);
 }
 
 button:active,
@@ -508,7 +613,12 @@ button:active,
   justify-content: center;
 }
 
-/* Primary Button */
+.usx-btn--primary,
+.button--primary {
+  min-block-size: var(--usx-btn-height-primary);
+  padding: var(--usx-btn-padding-primary);
+  font-weight: var(--usx-font-weight-semibold);
+}
 .usx-btn--primary,
 .button--primary,
 button[type="submit"] {
@@ -516,11 +626,83 @@ button[type="submit"] {
   border-color: var(--usx-color-primary);
   color: var(--usx-color-on-primary);
 }
+.usx-btn--sm,
+.button--sm {
+  min-block-size: var(--usx-btn-height-sm);
+  padding: var(--usx-btn-padding-sm);
+}
 
 .usx-btn--primary:hover,
 .button--primary:hover,
 button[type="submit"]:hover {
   background: var(--usx-color-primary-hover);
+  color: var(--usx-color-on-primary);
+  border-color: var(--usx-color-primary-hover);
+}
+
+.usx-btn[role="tab"][aria-selected="true"],
+.usx-btn.is-active {
+  border-color: var(--usx-color-primary);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface);
+}
+
+button.usx-icon-button,
+.usx-icon-button {
+  inline-size: var(--usx-control-height);
+  block-size: var(--usx-control-height);
+  min-block-size: var(--usx-control-height);
+  padding: 0;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="file"]),
+select,
+textarea,
+.usx-input {
+  box-sizing: border-box;
+  min-block-size: var(--usx-control-height);
+  margin: 0;
+  padding: var(--usx-control-padding);
+  border: var(--usx-control-border);
+  border-radius: var(--usx-control-radius);
+  background: var(--usx-color-surface);
+  color: var(--usx-color-on-surface);
+  font: inherit;
+}
+
+.usx-picker {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+.usx-picker > select {
+  appearance: none;
+  inline-size: 100%;
+  padding-inline: var(--usx-control-padding-inline) var(--usx-picker-padding-inline-end);
+}
+.usx-picker__chevron-box {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--usx-picker-chevron-box-width);
+  display: grid;
+  place-items: center;
+  border-inline-start: var(--usx-border-width) solid var(--usx-color-border);
+  background: var(--usx-color-surface-variant);
+  color: var(--usx-color-on-surface-muted);
+  pointer-events: none;
+}
+
+.usx-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ─────────────────────────────────────────────────────────────────────

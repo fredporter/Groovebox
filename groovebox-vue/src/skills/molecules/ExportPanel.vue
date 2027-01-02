@@ -1,28 +1,30 @@
 <template>
-  <div class="groovebox-card">
-    <h3 class="groovebox-page-title">Export</h3>
-    <p class="groovebox-lede mb-2" v-if="!groovebox.compiled">
-      Compile a pattern first to enable exports.
-    </p>
-    <div class="drop-panel-actions" v-if="groovebox.compiled">
-      <button class="groovebox-btn" @click="doExport('midi')" :disabled="exporting">
-        MIDI File
-      </button>
-      <button class="groovebox-btn" @click="doExport('wav')" :disabled="exporting">
-        WAV File
-      </button>
-      <button class="groovebox-btn" @click="doExport('notation')" :disabled="exporting">
-        Notation
-      </button>
-      <button class="groovebox-btn" @click="doExport('mml')" :disabled="exporting">
-        MML
-      </button>
-      <button class="groovebox-btn" @click="doExport('musicxml')" :disabled="exporting">
-        MusicXML
-      </button>
-    </div>
-    <div v-if="lastExport" class="mt-2">
-      <small class="groovebox-lede">Last export: {{ lastExport }}</small>
+  <div class="usx-page usx-page--6col">
+    <div class="groovebox-card usx-page__span-full">
+      <h3 class="groovebox-page-title">Export</h3>
+      <p class="groovebox-lede mb-2" v-if="!groovebox.compiled">
+        Compile a pattern first to enable exports.
+      </p>
+      <div class="drop-panel-actions" v-if="groovebox.compiled">
+        <button type="button" class="usx-btn" @click="doExport('midi')" :disabled="exporting">
+          MIDI File
+        </button>
+        <button type="button" class="usx-btn" @click="doExport('wav')" :disabled="exporting">
+          WAV File
+        </button>
+        <button type="button" class="usx-btn" @click="doExport('notation')" :disabled="exporting">
+          Notation
+        </button>
+        <button type="button" class="usx-btn" @click="doExport('mml')" :disabled="exporting">
+          MML
+        </button>
+        <button type="button" class="usx-btn" @click="doExport('musicxml')" :disabled="exporting">
+          MusicXML
+        </button>
+      </div>
+      <div v-if="lastExport" class="mt-2">
+        <small class="groovebox-lede">Last export: {{ lastExport }}</small>
+      </div>
     </div>
   </div>
 </template>

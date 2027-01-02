@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    tokens-typography.css — USX Typography Tokens
+   Vendored from MarkSmith packages/usx-tokens (main).
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -7,6 +8,14 @@
   --usx-font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --usx-font-family-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
   --usx-font-family-serif: 'Merriweather', 'Georgia', serif;
+  --usx-font-family-system: system-ui, -apple-system, sans-serif;
+  --usx-font-family-ui: var(--usx-font-family-sans);
+
+  /* Reading stack: bundled families only (Inter / Merriweather / JetBrains Mono). */
+  --usx-font-family-reading: var(--usx-font-family-serif);
+  --usx-font-family-press-start: 'Press Start 2P', monospace;
+  --usx-font-family-bedstead: 'Bedstead', monospace;
+  --usx-font-family-code: var(--usx-font-family-mono);
 
   /* ===== Font Sizes ===== */
   --usx-font-size-xs: 0.75rem;
@@ -28,6 +37,7 @@
   --usx-line-height-tight: 1.25;
   --usx-line-height-normal: 1.5;
   --usx-line-height-relaxed: 1.75;
+  --usx-line-height-code: 1.45;
 
   /* ===== Letter Spacing ===== */
   --usx-letter-spacing-tight: -0.02em;

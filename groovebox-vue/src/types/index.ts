@@ -14,12 +14,29 @@ export interface BootstrapStatus {
   groovebox_version: string;
 }
 
+export interface BootstrapStatusPayload {
+  songscribe_running?: boolean;
+  songscribe_cloned?: boolean;
+  songscribe_url?: string;
+  songscribe_docker_available?: boolean;
+  groovebox_version?: string;
+  songscribe?: {
+    running?: boolean;
+    cloned?: boolean;
+    browser_url?: string;
+  };
+  docker?: {
+    cli_on_path?: boolean;
+  };
+}
+
 // ── Workspaces ──────────────────────────────────────────────────────
 
 export interface WorkspaceRoot {
   id: string;
   name: string;
   path: string;
+  label?: string;
 }
 
 export interface WorkspaceTreeItem {
@@ -46,6 +63,35 @@ export interface PatternDocument {
   tracks: PatternTrack[];
   markdown?: string;
   frontmatter?: Record<string, unknown>;
+}
+
+export interface PatternLibraryPayload {
+  patterns?: Array<{
+    pattern_id?: string;
+    id?: string;
+    name?: string;
+    title?: string;
+    tempo?: number;
+    bars?: number;
+    track_count?: number;
+    description?: string;
+  }>;
+}
+
+export interface PatternDetailPayload {
+  pattern_id?: string;
+  name?: string;
+  markdown?: string;
+  summary?: {
+    pattern_id?: string;
+    name?: string;
+    tempo?: number;
+    track_count?: number;
+    description?: string;
+  };
+  document?: Record<string, unknown>;
+  compiled: CompiledPattern;
+  playback: PlaybackPreview;
 }
 
 export interface PatternTrack {
@@ -75,6 +121,8 @@ export interface CompiledTrack {
   name: string;
   instrument: string;
   notes: CompiledNote[];
+  track_id?: string;
+  steps?: number[];
 }
 
 export interface CompiledNote {
