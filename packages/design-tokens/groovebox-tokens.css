@@ -56,7 +56,7 @@
   --groovebox-editor-min-height: 200px;
   --groovebox-editor-font: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
 
-  /* ─── Snackbar ─────────────────────────────────────────────────── */
+  /* ─── SnackMachine ─────────────────────────────────────────────────── */
   --groovebox-snack-max-width: 400px;
   --groovebox-snack-offset: var(--usx-spacing-lg);
   --groovebox-snack-z: 9999;

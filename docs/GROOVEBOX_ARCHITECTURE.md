@@ -49,4 +49,4 @@ operator UI.
 
 - Pattern catalogue, samples, presets, and export paths: [sound-library.md](sound-library.md)
 - Songscribe HTTP contract and operator flow: [songscribe-contract.md](songscribe-contract.md)
-- Release checklist: [product-checklist.md](product-checklist.md)
+- Release checklist: [product-checklist.md](developer-notes/product-checklist.md)

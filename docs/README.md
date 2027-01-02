@@ -62,3 +62,10 @@ Use this order if you are new:
 Keep stable reference here. Sprint/lane state lives in
 [`.tasker.dev-flow.yaml`](../.tasker.dev-flow.yaml); forward-looking
 planning lives in uEngineering.
+
+## Docs layout (2026-12-28)
+
+- General/user docs: this folder.
+- Specs/contracts: indexed here / `specs/` where present, separated from notes.
+- Developer notes (handovers, sprints, audits): `developer-notes/`.
+- Vision: `~/Code/MarkSmith/docs/VISION.md`.

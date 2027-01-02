@@ -38,6 +38,8 @@
     </div>
 
     <PlaybackBar v-if="playback.preview" />
+
+    <!-- SnackMachine Host -->
     <SnackbarHost />
   </div>
 </template>

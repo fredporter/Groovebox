@@ -5,6 +5,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
+  /* SnackMachine tokens stay on the shared spacing scale. */
   --groovebox-snack-max-width: calc(var(--usx-sidebar-width) + var(--usx-spacing-2xl) + var(--usx-spacing-xl));
   --groovebox-snack-offset: var(--usx-spacing-lg);
   --groovebox-snack-z: var(--usx-z-index-toast, 500);
@@ -362,6 +363,7 @@
   font-family: var(--usx-font-family-mono);
 }
 
+/* ─── SnackMachine Host ──────────────────────────────────────────── */
 .groovebox-snackbar-host {
   position: fixed;
   bottom: var(--groovebox-snack-offset);

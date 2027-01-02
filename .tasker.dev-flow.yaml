@@ -40,7 +40,7 @@ lanes:
       - task.groovebox.skills-mcp.003
 
   runtime-snackbar:
-    description: "Snackbar envelopes, runtime events, and spool visibility"
+    description: "SnackMachine envelopes, runtime events, and spool visibility"
     count: 3
     tasks:
       - task.groovebox.runtime-snackbar.001

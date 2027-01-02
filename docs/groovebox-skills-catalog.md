@@ -109,7 +109,7 @@ All spool events emitted by Groovebox follow the uCore SPOOL_SPEC contract:
 | `songscribe.docker` | start/stop, success/failure | Docker compose up/down |
 | `songscribe.runtime` | start/stop (local, docker, auto, docker-fallback) | Runtime lifecycle changes |
 
-## Snackbar Envelopes (Phase 2)
+## SnackMachine Envelopes (Phase 2)
 
 Runtime start/stop, Docker start/stop, and file-export responses carry an
 additive `snackbar` envelope (`udos-groovebox-snackbar/v0`, built by
@@ -134,5 +134,5 @@ persistence — spool events remain the backend audit trail.
 |-----|-----------|
 | Groovebox has no `ucore_surface_repair` equivalent | Pattern repairs handled by `spec_parser.py` on parse |
 | Groovebox has no built-in skill scheduler | Defer to uCore snackmachine scheduler for scheduled exports |
-| Snackbar store is frontend-only (no `/api/snacks` POST) | Partially closed (Phase 2): server envelopes ride runtime/docker/file-export responses via `app/event_envelope.py`; no `/api/snacks` persistence — spool events remain the backend audit trail |
+| SnackMachine store is frontend-only (no `/api/snacks` POST) | Partially closed (Phase 2): server envelopes ride runtime/docker/file-export responses via `app/event_envelope.py`; no `/api/snacks` persistence — spool events remain the backend audit trail |
 | No `/api/mcp/tools` discovery endpoint | Closed: `GET /api/mcp/tools` serves `backend/mcp/mcp-groovebox-manifest.json` |

@@ -1,5 +1,5 @@
 """
-event_envelope.py — Snackbar event envelopes for Groovebox API responses.
+event_envelope.py — SnackMachine event envelopes for Groovebox API responses.
 
 Phase 2 integration seam: selected routes (Songscribe runtime/docker control
 and file exports) attach an additive ``snackbar`` object to their existing

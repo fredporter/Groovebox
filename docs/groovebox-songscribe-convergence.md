@@ -13,7 +13,7 @@ This document frames **intended** integration work. It is a roadmap, not a
 promise of current behaviour.
 
 Execution planning for implementation order, milestones, and migration gates is
-tracked in [GROOVEBOX_DEV_PLAN.md](GROOVEBOX_DEV_PLAN.md).
+tracked in [GROOVEBOX_DEV_PLAN.md](developer-notes/GROOVEBOX_DEV_PLAN.md).
 Task execution state and lane progress are tracked in
 [`../.tasker.dev-flow.yaml`](../.tasker.dev-flow.yaml).
 
@@ -88,7 +88,7 @@ parallel service stack.
 - **Frozen contracts (Phase 1):** spool/feed event shapes are frozen in
   [`groovebox-service-contracts.md`](groovebox-service-contracts.md)
   (local-only feed v0, no transport).
-- **Snackbar envelopes:** runtime/docker and file-export responses carry an
+- **SnackMachine envelopes:** runtime/docker and file-export responses carry an
   additive `snackbar` envelope (`app/event_envelope.py`) so the Vue surface
   can render server-correlated notifications alongside spool events.
 
